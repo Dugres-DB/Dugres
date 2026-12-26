@@ -15,3 +15,18 @@ tools/** linguist-vendored=true
 test/** linguist-vendored=true
 src/** linguist-vendored=false
 include/** linguist-vendored=false
+# DUGRES language statistics
+
+# Exclude development and testing infrastructure
+/tools/** linguist-detectable=false
+/test/** linguist-detectable=false
+
+# Include database engine implementation
+/src/** linguist-detectable=true
+/include/** linguist-detectable=true
+
+# Explicit language classification
+*.c linguist-language=C
+*.h linguist-language=C
+*.cpp linguist-language=C++
+*.hpp linguist-language=C++
