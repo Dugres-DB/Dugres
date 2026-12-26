@@ -3,3 +3,11 @@
 *.bat text eol=crlf
 # Unified patch context preserves exact upstream whitespace and is hash-locked.
 tools/dependencies/patches/*.patch -whitespace
+*.c linguist-detectable=true
+*.h linguist-detectable=true
+*.cpp linguist-detectable=true
+*.hpp linguist-detectable=true
+*.py linguist-detectable=true
+*.go linguist-detectable=true
+*.js linguist-detectable=true
+*.sql linguist-detectable=true
