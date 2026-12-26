@@ -16,26 +16,6 @@ Data Bridges & Client Interfaces (src/arrow/, src/flight/, src/odbc/): Arrow bri
 
 Operations & Supply-Chain Gates (tools/, policy/, .github/workflows/): Service supervision (dugres-ctl, dugres-service.py, supervise.py), managed backups (backup_manager.py), physical replication, Prometheus/exporter integration, SBOM generation (project_sbom.py), and license policy checks (license_gate.py).
 
-Repository Layout
-
-├── src/
-│   ├── arrow/          # Arrow bridge & Flight SQL CMake build
-│   ├── colsegment/     # Columnar segment layout & pruning
-│   ├── colstore/       # PostgreSQL table-AM, catalog, delta & storage
-│   ├── flight/         # Flight SQL gateway, wire protocol & policy
-│   ├── load/           # Data loading utilities
-│   ├── odbc/           # ODBC driver & manager tests
-│   ├── pvbridge/       # PostgreSQL extension & planner offload bridge
-│   └── vexd/           # Velox vectorized execution daemon
-├── include/dugres/     # Public C/C++ headers
-├── proto/              # Plan IR definitions
-├── registry/           # Function and type registries (`functions.yaml`, `types.yaml`)
-├── sql/                # Extension SQL & development schemas
-├── deploy/             # Compose & config templates (`postgresql.conf.template`, `pgbouncer.ini.template`)
-├── tools/              # Build scripts, backup manager, supervisors & CI/dependency gates
-├── test/               # Differential, engine, segment, client & SQL regression suites
-└── docs/               # Architecture, spill, replication, backup, zone-scan & verification docs
-
 
 Quick Start
 
