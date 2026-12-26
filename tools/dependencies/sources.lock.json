@@ -1,0 +1,534 @@
+{
+  "format_version": 1,
+  "acquisition_only": true,
+  "notes": "Immutable acquisition pins; license and ABI review remain required before integration. PostgreSQL production build uses versions.lock tarball checksum.",
+  "sources": [
+    {
+      "name": "postgresql",
+      "url": "https://github.com/postgres/postgres.git",
+      "commit": "f5c41f6681c910b3f69951bf6fb97c6d74605d25",
+      "scope": "database",
+      "declared_license": "PostgreSQL",
+      "license_verified": false,
+      "previous_acquisition_commit": "64ec87dec52474015645f693e7461d49c0b88e38",
+      "ref": "refs/tags/REL_18_7",
+      "pin_reason": "Matches PG_VERSION=18.7 in versions.lock; tag resolved anonymously from the authoritative public repository."
+    },
+    {
+      "name": "velox",
+      "url": "https://github.com/facebookincubator/velox.git",
+      "commit": "930854bb39741cdf69d542aeb5aafcbcc266ef86",
+      "scope": "engine",
+      "declared_license": "Apache-2.0",
+      "license_verified": false
+    },
+    {
+      "name": "arrow",
+      "url": "https://github.com/apache/arrow.git",
+      "commit": "272715f6df2a042d69881ffa03d5078c58e4b345",
+      "scope": "gateway",
+      "declared_license": "Apache-2.0",
+      "license_verified": false,
+      "upstream_ref": "refs/tags/apache-arrow-19.0.1",
+      "integration_note": "Matches the real Apache Arrow C++ 19.0.1 ABI provided by the existing pyarrow 19.0.1 distribution."
+    },
+    {
+      "name": "protobuf",
+      "url": "https://github.com/protocolbuffers/protobuf.git",
+      "commit": "e5bed28d750c106809c00ab179f56ed5826474b0",
+      "scope": "engine",
+      "declared_license": "BSD-3-Clause",
+      "license_verified": false
+    },
+    {
+      "name": "grpc",
+      "url": "https://github.com/grpc/grpc.git",
+      "commit": "5bf167f6ea199b329435c0d8d8ddbc289049ed94",
+      "scope": "gateway",
+      "declared_license": "Apache-2.0",
+      "license_verified": false
+    },
+    {
+      "name": "folly",
+      "url": "https://github.com/facebook/folly.git",
+      "commit": "6758bced1c33bc7ab968ac57783aa9be2ccad346",
+      "scope": "engine",
+      "declared_license": "Apache-2.0",
+      "license_verified": false
+    },
+    {
+      "name": "abseil",
+      "url": "https://github.com/abseil/abseil-cpp.git",
+      "commit": "485cb766bb42c250bb0f66dbffff7b39f1c477d3",
+      "scope": "engine",
+      "declared_license": "Apache-2.0",
+      "license_verified": false
+    },
+    {
+      "name": "fmt",
+      "url": "https://github.com/fmtlib/fmt.git",
+      "commit": "50ba042c25e6ba793bf3f4b1d64b644a2f97c87b",
+      "scope": "engine",
+      "declared_license": "MIT",
+      "license_verified": false
+    },
+    {
+      "name": "glog",
+      "url": "https://github.com/google/glog.git",
+      "commit": "53d58e4531c7c90f71ddab503d915e027432447a",
+      "scope": "engine",
+      "declared_license": "BSD-3-Clause",
+      "license_verified": false
+    },
+    {
+      "name": "gflags",
+      "url": "https://github.com/gflags/gflags.git",
+      "commit": "bdda022e7c34ab865c96fc933604b4b3e617d74d",
+      "scope": "engine",
+      "declared_license": "BSD-3-Clause",
+      "license_verified": false
+    },
+    {
+      "name": "double-conversion",
+      "url": "https://github.com/google/double-conversion.git",
+      "commit": "98be868ad0adfe5ce33f0893e5e6437a45556490",
+      "scope": "engine",
+      "declared_license": "BSD-3-Clause",
+      "license_verified": false
+    },
+    {
+      "name": "re2",
+      "url": "https://github.com/google/re2.git",
+      "commit": "2da0056814cf180480a19f5cf811e7e1c054bf6d",
+      "scope": "engine",
+      "declared_license": "BSD-3-Clause",
+      "license_verified": false
+    },
+    {
+      "name": "boost",
+      "url": "https://github.com/boostorg/boost.git",
+      "commit": "7ea1ef1089f6afe431e764fc78ae237e4270be6e",
+      "scope": "engine",
+      "declared_license": "BSL-1.0",
+      "license_verified": false
+    },
+    {
+      "name": "xsimd",
+      "url": "https://github.com/xtensor-stack/xsimd.git",
+      "commit": "4ed4186e6a402ae5908918a4ad29415be7866664",
+      "scope": "engine",
+      "declared_license": "BSD-3-Clause",
+      "license_verified": false
+    },
+    {
+      "name": "roaring",
+      "url": "https://github.com/RoaringBitmap/CRoaring.git",
+      "commit": "4fd6cb249bb379e98da9ff28ebdf2c270667d699",
+      "scope": "storage",
+      "declared_license": "Apache-2.0",
+      "license_verified": false
+    },
+    {
+      "name": "jemalloc",
+      "url": "https://github.com/jemalloc/jemalloc.git",
+      "commit": "5904a471ca884afe15814b5a98f7d2cd6cf01a23",
+      "scope": "engine",
+      "declared_license": "BSD-2-Clause",
+      "license_verified": false
+    },
+    {
+      "name": "snappy",
+      "url": "https://github.com/google/snappy.git",
+      "commit": "946606459314e55d029c85f9a8c46f8809467f0f",
+      "scope": "storage",
+      "declared_license": "BSD-3-Clause",
+      "license_verified": false
+    },
+    {
+      "name": "simdjson",
+      "url": "https://github.com/simdjson/simdjson.git",
+      "commit": "63f98b70f8564afffd9b0d1e2c9124e294a4a312",
+      "scope": "engine",
+      "declared_license": "Apache-2.0",
+      "license_verified": false
+    },
+    {
+      "name": "openssl",
+      "url": "https://github.com/openssl/openssl.git",
+      "commit": "8cf17aaeb4599f8af87fefd810b5b5fee90fe69e",
+      "scope": "database",
+      "declared_license": "Apache-2.0",
+      "license_verified": false,
+      "required_ref": "openssl-3.5.7"
+    },
+    {
+      "name": "libxml2",
+      "url": "https://github.com/GNOME/libxml2.git",
+      "commit": "9efd021b6b7a7d8fba15386aadf83a5632725463",
+      "scope": "database",
+      "declared_license": "MIT",
+      "license_verified": false
+    },
+    {
+      "name": "lz4",
+      "url": "https://github.com/lz4/lz4.git",
+      "commit": "26ae7374b3459e521b86c0b8ee4d9598e6381a9c",
+      "scope": "storage",
+      "declared_license": "BSD-2-Clause",
+      "license_verified": false
+    },
+    {
+      "name": "zstd",
+      "url": "https://github.com/facebook/zstd.git",
+      "commit": "42aeb1f5b69030613df4f275109867b7733acac4",
+      "scope": "storage",
+      "declared_license": "BSD-3-Clause",
+      "license_verified": false
+    },
+    {
+      "name": "pgaudit",
+      "url": "https://github.com/pgaudit/pgaudit.git",
+      "commit": "91b7db030d44c1b5585f851de1923eeec1b2d625",
+      "scope": "extension",
+      "declared_license": "PostgreSQL",
+      "license_verified": false,
+      "previous_acquisition_commit": "62e7f8154835f99e356c58431a681610f75b94b2",
+      "ref": "refs/tags/18.1",
+      "pin_reason": "Upstream README maps pgAudit v18.X to PostgreSQL 18; previous acquisition HEAD targets PostgreSQL 19.",
+      "postgresql_18_evidence": {
+        "path": "README.md",
+        "line": 61,
+        "description": "pgAudit v18.X is intended to support PostgreSQL18; acquired tag18.1",
+        "build_verified": false
+      }
+    },
+    {
+      "name": "pgvector",
+      "url": "https://github.com/pgvector/pgvector.git",
+      "commit": "8877adc5a755e6759a46b81c581aa6a7fe7acf59",
+      "scope": "extension",
+      "declared_license": "PostgreSQL",
+      "license_verified": false,
+      "postgresql_18_evidence": {
+        "path": ".github/workflows/build.yml",
+        "line": 15,
+        "description": "CI matrix explicitly includes PostgreSQL18",
+        "build_verified": false
+      }
+    },
+    {
+      "name": "hypopg",
+      "url": "https://github.com/HypoPG/hypopg.git",
+      "commit": "a0d0213d450397ed8739db00683b18cf7b091862",
+      "scope": "extension",
+      "declared_license": "PostgreSQL",
+      "license_verified": false,
+      "postgresql_18_evidence": {
+        "path": ".github/workflows/tests.yml",
+        "line": 31,
+        "description": "CI matrix explicitly includes PostgreSQL18",
+        "build_verified": false
+      }
+    },
+    {
+      "name": "pg-cron",
+      "url": "https://github.com/citusdata/pg_cron.git",
+      "commit": "5cedfa472ccc83567aa23ec645925ed8489a7797",
+      "scope": "extension",
+      "declared_license": "PostgreSQL",
+      "license_verified": false,
+      "postgresql_18_evidence": {
+        "path": "README.md",
+        "line": 275,
+        "description": "Upstream installation instructions target PostgreSQL18",
+        "build_verified": false
+      }
+    },
+    {
+      "name": "pg-partman",
+      "url": "https://github.com/pgpartman/pg_partman.git",
+      "commit": "e0a6c384a6c77846d2560f9251089339c9637814",
+      "scope": "extension",
+      "declared_license": "PostgreSQL",
+      "license_verified": false,
+      "postgresql_18_evidence": {
+        "path": ".github/workflows/ci.yml",
+        "line": 12,
+        "description": "CI matrix explicitly includes PostgreSQL18",
+        "build_verified": false
+      }
+    },
+    {
+      "name": "pgtap",
+      "url": "https://github.com/theory/pgtap.git",
+      "commit": "21ceed193bf370892d530c5115680839ee322851",
+      "scope": "test",
+      "declared_license": "PostgreSQL",
+      "license_verified": false,
+      "postgresql_18_evidence": {
+        "path": ".github/workflows/test.yml",
+        "line": 15,
+        "description": "CI matrix explicitly includes PostgreSQL18",
+        "build_verified": false
+      }
+    },
+    {
+      "name": "pgbouncer",
+      "url": "https://github.com/pgbouncer/pgbouncer.git",
+      "commit": "23347f670c2296837012fd9a04f1bb2ac6fdcd45",
+      "scope": "operations",
+      "declared_license": "ISC",
+      "license_verified": false
+    },
+    {
+      "name": "libevent",
+      "url": "https://github.com/libevent/libevent.git",
+      "commit": "d82464a277d0f42703702c4dfd9af6af38595a83",
+      "scope": "operations",
+      "declared_license": "BSD-3-Clause",
+      "license_verified": false
+    },
+    {
+      "name": "c-ares",
+      "url": "https://github.com/c-ares/c-ares.git",
+      "commit": "8647c704fb285d0657bfe08dd42f98da539068ef",
+      "scope": "operations",
+      "declared_license": "MIT",
+      "license_verified": false
+    },
+    {
+      "name": "pgbackrest",
+      "url": "https://github.com/pgbackrest/pgbackrest.git",
+      "commit": "667ae48f50ff8b5d703da569263f93864294eb7f",
+      "scope": "operations",
+      "declared_license": "MIT",
+      "license_verified": false
+    },
+    {
+      "name": "patroni",
+      "url": "https://github.com/patroni/patroni.git",
+      "commit": "5d5193437b369e6b6f12e5c8d91c58675255bee9",
+      "scope": "operations",
+      "declared_license": "MIT",
+      "license_verified": false
+    },
+    {
+      "name": "etcd",
+      "url": "https://github.com/etcd-io/etcd.git",
+      "commit": "d53e2e0eace8344730ebcbb71efebb744880f33c",
+      "scope": "operations",
+      "declared_license": "Apache-2.0",
+      "license_verified": false
+    },
+    {
+      "name": "tini",
+      "url": "https://github.com/krallin/tini.git",
+      "commit": "369448a167e8b3da4ca5bca0b3307500c3371828",
+      "scope": "operations",
+      "declared_license": "MIT",
+      "license_verified": false
+    },
+    {
+      "name": "prometheus",
+      "url": "https://github.com/prometheus/prometheus.git",
+      "commit": "bdb168c3de14375b3293c580026ac7ee0e5a0bce",
+      "scope": "operations",
+      "declared_license": "Apache-2.0",
+      "license_verified": false
+    },
+    {
+      "name": "postgres-exporter",
+      "url": "https://github.com/prometheus-community/postgres_exporter.git",
+      "commit": "dc5a6f44e16b8b61ff97c38783d67af48525fe81",
+      "scope": "operations",
+      "declared_license": "Apache-2.0",
+      "license_verified": false
+    },
+    {
+      "name": "opentelemetry",
+      "url": "https://github.com/open-telemetry/opentelemetry-collector.git",
+      "commit": "13f9bda90eeb2ec5804b076a3bdaff42ef11ecef",
+      "scope": "operations",
+      "declared_license": "Apache-2.0",
+      "license_verified": false
+    },
+    {
+      "name": "pgwatch",
+      "url": "https://github.com/cybertec-postgresql/pgwatch.git",
+      "commit": "4221eaa0bb804c81ad5536b264d2c5f877c4e41b",
+      "scope": "operations",
+      "declared_license": "BSD-3-Clause",
+      "license_verified": false
+    },
+    {
+      "name": "pgadmin",
+      "url": "https://github.com/pgadmin-org/pgadmin4.git",
+      "commit": "55bb06e8bbfa219a213f28958c4900762e8be4fc",
+      "scope": "operations",
+      "declared_license": "PostgreSQL",
+      "license_verified": false
+    },
+    {
+      "name": "googletest",
+      "url": "https://github.com/google/googletest.git",
+      "commit": "be8e93c4af1a74234d7d3e3bc2ff0bfa99443bd5",
+      "scope": "test",
+      "declared_license": "BSD-3-Clause",
+      "license_verified": false
+    },
+    {
+      "name": "benchmark",
+      "url": "https://github.com/google/benchmark.git",
+      "commit": "3f85d32dc103e6e75e0898b37232382c470cf1eb",
+      "scope": "test",
+      "declared_license": "Apache-2.0",
+      "license_verified": false
+    },
+    {
+      "name": "sqllogictest",
+      "url": "https://github.com/risinglightdb/sqllogictest-rs.git",
+      "commit": "ebab8dae6d6655e86a4793c70246df6fbaa80ecb",
+      "scope": "test",
+      "declared_license": "Apache-2.0",
+      "license_verified": false
+    },
+    {
+      "name": "sqlancer",
+      "url": "https://github.com/sqlancer/sqlancer.git",
+      "commit": "a513c87781ed879e5aae6bc78f8b6c6056bd7a99",
+      "scope": "test",
+      "declared_license": "MIT",
+      "license_verified": false
+    },
+    {
+      "name": "afl",
+      "url": "https://github.com/AFLplusplus/AFLplusplus.git",
+      "commit": "d798677805de81b50aa8f45beb0342ae1617b9d8",
+      "scope": "test",
+      "declared_license": "Apache-2.0",
+      "license_verified": false
+    },
+    {
+      "name": "duckdb",
+      "url": "https://github.com/duckdb/duckdb.git",
+      "commit": "fda6145534464fc96fd157d4a081b69167d7d42f",
+      "scope": "test",
+      "declared_license": "MIT",
+      "license_verified": false
+    },
+    {
+      "name": "llvm",
+      "url": "https://github.com/llvm/llvm-project.git",
+      "commit": "408a649643defb4824ebaeae366ab9f5b6edea2f",
+      "scope": "build",
+      "declared_license": "Apache-2.0 WITH LLVM-exception",
+      "license_verified": false
+    },
+    {
+      "name": "cmake",
+      "url": "https://github.com/Kitware/CMake.git",
+      "commit": "b6549a22b0906943ccd760fe8c64e9df1a0f9fb2",
+      "scope": "build",
+      "declared_license": "BSD-3-Clause",
+      "license_verified": false
+    },
+    {
+      "name": "ninja",
+      "url": "https://github.com/ninja-build/ninja.git",
+      "commit": "2d5f93382a99e061313b91a47b9fb14ceeee81be",
+      "scope": "build",
+      "declared_license": "Apache-2.0",
+      "license_verified": false
+    },
+    {
+      "name": "vcpkg",
+      "url": "https://github.com/microsoft/vcpkg.git",
+      "commit": "15dc4ca2e071185ed71fea051949d336f449d5ff",
+      "scope": "build",
+      "declared_license": "MIT",
+      "license_verified": false
+    },
+    {
+      "name": "scancode",
+      "url": "https://github.com/aboutcode-org/scancode-toolkit.git",
+      "commit": "f86a744781a6bab3f4683294cc1f7ce296aa7777",
+      "scope": "build",
+      "declared_license": "Apache-2.0",
+      "license_verified": false
+    },
+    {
+      "name": "syft",
+      "url": "https://github.com/anchore/syft.git",
+      "commit": "ceba249724dfab75291e7c6efa4ffd166a18b39b",
+      "scope": "build",
+      "declared_license": "Apache-2.0",
+      "license_verified": false
+    },
+    {
+      "name": "pgjdbc",
+      "url": "https://github.com/pgjdbc/pgjdbc.git",
+      "commit": "6787e09e662e409b1b32bc1438052eedade9ee64",
+      "scope": "driver",
+      "declared_license": "BSD-2-Clause",
+      "license_verified": false
+    },
+    {
+      "name": "npgsql",
+      "url": "https://github.com/npgsql/npgsql.git",
+      "commit": "8af120fdecfffb8f4782018710ae6863d6361e87",
+      "scope": "driver",
+      "declared_license": "PostgreSQL",
+      "license_verified": false
+    },
+    {
+      "name": "pgx",
+      "url": "https://github.com/jackc/pgx.git",
+      "commit": "32af5d748f07820ff349733fd71b0bb066976137",
+      "scope": "driver",
+      "declared_license": "MIT",
+      "license_verified": false
+    },
+    {
+      "name": "asyncpg",
+      "url": "https://github.com/MagicStack/asyncpg.git",
+      "commit": "13b01910da3fe01b8241c31cc86eccb1301a2d39",
+      "scope": "driver",
+      "declared_license": "Apache-2.0",
+      "license_verified": false
+    },
+    {
+      "name": "node-postgres",
+      "url": "https://github.com/brianc/node-postgres.git",
+      "commit": "2a5850fb0db18f5e40a642bbb4a4743de412ab54",
+      "scope": "driver",
+      "declared_license": "MIT",
+      "license_verified": false
+    },
+    {
+      "name": "adbc",
+      "url": "https://github.com/apache/arrow-adbc.git",
+      "commit": "a835af2b21c29c24a094122254722b6aacdb6681",
+      "scope": "driver",
+      "declared_license": "Apache-2.0",
+      "license_verified": false
+    },
+    {
+      "name": "pg8000",
+      "url": "https://codeberg.org/tlocke/pg8000.git",
+      "commit": "0431f50d497a2715c1d809998b1d940d25dc0ea8",
+      "scope": "gateway",
+      "declared_license": "BSD-3-Clause",
+      "license_verified": false
+    },
+    {
+      "name": "protobuf-c",
+      "url": "https://github.com/protobuf-c/protobuf-c.git",
+      "commit": "4719fdd7760624388c2c5b9d6759eb6a47490626",
+      "scope": "bridge",
+      "declared_license": "BSD-2-Clause",
+      "license_verified": false,
+      "pin_reason": "Missing C implementation required by in-backend PlanIR protobuf encoding; anonymous public HEAD resolved once."
+    }
+  ],
+  "compatibility_warning": "Most entries retain one-time upstream HEAD acquisition pins; these do not establish a coherent build dependency set. PostgreSQL18 extension source evidence is recorded, but builds and runtime compatibility remain unverified."
+}

@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "project": "DUGRES",
+  "license": "MIT",
+  "license_file": "LICENSE",
+  "paths": [
+    "LICENSE", "README.md", "CMakeLists.txt", "Dockerfile", "Dockerfile.*",
+    "docker-compose.yml", "compose.yml", "compose.*.yml", "versions.lock", "requirements-clients.lock",
+    "start.bat", "stop.bat", ".env.example", ".dockerignore", ".gitignore", ".gitattributes",
+    "src/**", "include/**", "proto/**", "registry/**", "sql/**", "test/**",
+    "tests/**", "tools/**", "deploy/**", "docs/**", "policy/**", ".github/**"
+  ]
+}

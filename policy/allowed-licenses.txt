@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: MIT
+MIT
+BSD-2-Clause
+BSD-3-Clause
+Apache-2.0
+ISC
+PostgreSQL
+BSL-1.0
+Zlib
+0BSD
+Unlicense
+CC0-1.0
+# This exception is allowed only with the GCC runtime GPL-3.0 license.
+GCC-exception-3.1

@@ -1,0 +1,42 @@
+# DUGRES patch for Velox 930854bb39741cdf69d542aeb5aafcbcc266ef86.
+# ICU is excluded by the dependency map. RE2 retains its real internal Unicode tables.
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -172,6 +172,7 @@
+ option(VELOX_ENABLE_NIMBLE "Enable Nimble support" OFF)
+ option(VELOX_ENABLE_ARROW "Enable Arrow support" OFF)
+ option(VELOX_ENABLE_GEO "Enable Geospatial support" ON)
++option(VELOX_ENABLE_ICU "Enable ICU-backed RE2 Unicode properties" ON)
+ option(VELOX_ENABLE_REMOTE_FUNCTIONS "Enable remote function support" OFF)
+ option(
+   VELOX_ENABLE_LOCAL_RUNNER_SERVICE
+@@ -667,11 +668,13 @@
+   endif()
+ endif()
+ 
+-velox_set_source(ICU)
+-velox_resolve_dependency(
+-  ICU
+-  COMPONENTS data i18n io uc tu
+-)
++if(VELOX_ENABLE_ICU)
++  velox_set_source(ICU)
++  velox_resolve_dependency(
++    ICU
++    COMPONENTS data i18n io uc tu
++  )
++endif()
+ 
+ set(
+   BOOST_COMPONENTS
+--- a/CMake/resolve_dependency_modules/re2.cmake
++++ b/CMake/resolve_dependency_modules/re2.cmake
+@@ -34,7 +34,7 @@
+   URL_HASH SHA256=${VELOX_RE2_BUILD_SHA256_CHECKSUM}
+ )
+ 
+-set(RE2_USE_ICU ON)
++set(RE2_USE_ICU ${VELOX_ENABLE_ICU})
+ set(RE2_BUILD_TESTING OFF)
+ 
+ # RE2 needs Abseil.

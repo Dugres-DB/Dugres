@@ -1,0 +1,37 @@
+# SPDX-License-Identifier: MIT
+name: dugres
+services:
+  db:
+    build:
+      context: .
+      target: runtime
+    image: ${DUGRES_IMAGE:-dugres/db:development}
+    shm_size: 256mb
+    environment:
+      DUGRES_PASSWORD_FILE: /run/secrets/dugres_password
+      DUGRES_MEMORY_LIMIT: ${DUGRES_MEMORY_LIMIT:-268435456}
+      DUGRES_LISTEN_BACKLOG: ${DUGRES_LISTEN_BACKLOG:-64}
+      DUGRES_SPILL_DIR: ${DUGRES_SPILL_DIR:-}
+      DUGRES_SPILL_LIMIT: ${DUGRES_SPILL_LIMIT:-1073741824}
+      DUGRES_FLIGHT_ENABLED: ${DUGRES_FLIGHT_ENABLED:-0}
+    secrets:
+      - dugres_password
+    ports:
+      - "127.0.0.1:${DUGRES_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - column-archive:/var/lib/dugres/archive
+    healthcheck:
+      test: ["CMD", "dugres-ctl", "health"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 30s
+    restart: unless-stopped
+    stop_grace_period: 45s
+volumes:
+  pgdata:
+  column-archive:
+secrets:
+  dugres_password:
+    file: ./secrets/dugres_password.txt

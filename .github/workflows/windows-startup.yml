@@ -1,0 +1,36 @@
+# SPDX-License-Identifier: MIT
+name: Windows launcher command flows
+on:
+  push:
+    paths:
+      - start.bat
+      - tools/windows-start.ps1
+      - test/windows_startup_test.ps1
+      - .github/workflows/windows-startup.yml
+  pull_request:
+    paths:
+      - start.bat
+      - tools/windows-start.ps1
+      - test/windows_startup_test.ps1
+      - .github/workflows/windows-startup.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  powershell-command-flows:
+    runs-on: windows-2022
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Test Windows PowerShell and batch argument/error forwarding
+        shell: powershell
+        run: '& ./test/windows_startup_test.ps1 -ReportDirectory "$env:RUNNER_TEMP/dugres-windows-startup"'
+      - name: Retain command-flow reports
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: dugres-windows-startup-command-flows
+          path: ${{ runner.temp }}/dugres-windows-startup
+          if-no-files-found: warn

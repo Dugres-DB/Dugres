@@ -1,0 +1,174 @@
+# SPDX-License-Identifier: MIT
+# Combine with the repository-root docker-compose.yml; paths use that root.
+services:
+  db:
+    environment:
+      DUGRES_FLIGHT_ENABLED: "0"
+      DUGRES_TLS_CERT_FILE: /run/secrets/db_certificate
+      DUGRES_TLS_KEY_FILE: /run/secrets/db_private_key
+      DUGRES_TLS_CA_FILE: /run/secrets/operations_ca
+      DUGRES_MONITOR_PASSWORD_FILE: /run/secrets/monitor_password
+      DUGRES_SEGMENT_KEY_FILE: /run/secrets/segment_key
+      DUGRES_BACKUP_ENABLED: "1"
+      DUGRES_BACKUP_PASSWORD_FILE: /run/secrets/backup_password
+      DUGRES_BACKUP_REPO_DIR: /var/lib/dugres/backuprepo
+    secrets:
+      - operations_ca
+      - db_certificate
+      - db_private_key
+      - monitor_password
+      - segment_key
+      - backup_password
+    volumes:
+      - backup-repository:/var/lib/dugres/backuprepo
+
+  pooler:
+    image: ${DUGRES_IMAGE:-dugres/db:development}
+    command: [dugres-service, pooler]
+    environment:
+      DUGRES_BACKEND_HOST: db
+      PGPORT: "5432"
+      PGDATABASE: dugres
+      PGUSER: dugres
+      DUGRES_PASSWORD_FILE: /run/secrets/dugres_password
+      DUGRES_BACKEND_SSLMODE: verify-full
+      DUGRES_BACKEND_TLS_CA_FILE: /run/secrets/operations_ca
+      DUGRES_POOLER_LISTEN_HOST: 0.0.0.0
+      DUGRES_POOLER_TLS_CERT_FILE: /run/secrets/pooler_certificate
+      DUGRES_POOLER_TLS_KEY_FILE: /run/secrets/pooler_private_key
+    secrets:
+      - dugres_password
+      - operations_ca
+      - pooler_certificate
+      - pooler_private_key
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${DUGRES_POOLER_PORT:-6432}:6432"
+    restart: unless-stopped
+    stop_grace_period: 30s
+
+  exporter:
+    image: ${DUGRES_IMAGE:-dugres/db:development}
+    command: [dugres-service, exporter]
+    environment:
+      DUGRES_BACKEND_HOST: db
+      PGPORT: "5432"
+      PGDATABASE: dugres
+      DUGRES_MONITOR_USER: dugres_monitor
+      DUGRES_MONITOR_PASSWORD_FILE: /run/secrets/monitor_password
+      DUGRES_BACKEND_SSLMODE: verify-full
+      DUGRES_BACKEND_TLS_CA_FILE: /run/secrets/operations_ca
+      DUGRES_EXPORTER_LISTEN_HOST: 0.0.0.0
+      DUGRES_EXPORTER_TLS_CERT_FILE: /run/secrets/exporter_certificate
+      DUGRES_EXPORTER_TLS_KEY_FILE: /run/secrets/exporter_private_key
+      DUGRES_EXPORTER_WEB_USERNAME: metrics
+      DUGRES_EXPORTER_WEB_PASSWORD_FILE: /run/secrets/metrics_password
+    secrets:
+      - operations_ca
+      - monitor_password
+      - metrics_password
+      - exporter_certificate
+      - exporter_private_key
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${DUGRES_EXPORTER_PORT:-9187}:9187"
+    restart: unless-stopped
+    stop_grace_period: 30s
+
+  flight:
+    image: ${DUGRES_IMAGE:-dugres/db:development}
+    command: [dugres-flight]
+    environment:
+      PGHOST: db
+      PGPORT: "5432"
+      PGDATABASE: dugres
+      PGSSLMODE: verify-full
+      PGSSLROOTCERT: /run/secrets/operations_ca
+      DUGRES_FLIGHT_HOST: 0.0.0.0
+      DUGRES_FLIGHT_PORT: "8815"
+      DUGRES_FLIGHT_TLS_CERT: /run/secrets/flight_certificate
+      DUGRES_FLIGHT_TLS_KEY: /run/secrets/flight_private_key
+    secrets:
+      - operations_ca
+      - flight_certificate
+      - flight_private_key
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${DUGRES_FLIGHT_PORT:-8815}:8815"
+    restart: unless-stopped
+    stop_grace_period: 30s
+
+  prometheus:
+    image: ${DUGRES_IMAGE:-dugres/db:development}
+    command: [dugres-service, prometheus]
+    environment:
+      DUGRES_PROMETHEUS_LISTEN_HOST: 0.0.0.0
+      DUGRES_PROMETHEUS_TLS_CERT_FILE: /run/secrets/prometheus_certificate
+      DUGRES_PROMETHEUS_TLS_KEY_FILE: /run/secrets/prometheus_private_key
+      DUGRES_PROMETHEUS_WEB_USERNAME: metrics
+      DUGRES_PROMETHEUS_WEB_PASSWORD_FILE: /run/secrets/prometheus_password
+      DUGRES_PROMETHEUS_SCRAPE_HOST: exporter
+      DUGRES_PROMETHEUS_SCRAPE_PORT: "9187"
+      DUGRES_PROMETHEUS_SCRAPE_USERNAME: metrics
+      DUGRES_PROMETHEUS_SCRAPE_PASSWORD_FILE: /run/secrets/metrics_password
+      DUGRES_PROMETHEUS_SCRAPE_CA_FILE: /run/secrets/operations_ca
+      DUGRES_PROMETHEUS_DATA_DIR: /var/lib/dugres/prometheus
+    secrets:
+      - operations_ca
+      - metrics_password
+      - prometheus_password
+      - prometheus_certificate
+      - prometheus_private_key
+    depends_on:
+      exporter:
+        condition: service_started
+    ports:
+      - "127.0.0.1:${DUGRES_PROMETHEUS_PORT:-9090}:9090"
+    volumes:
+      - metrics-data:/var/lib/dugres/prometheus
+    restart: unless-stopped
+    stop_grace_period: 30s
+
+volumes:
+  backup-repository:
+  metrics-data:
+
+secrets:
+  operations_ca:
+    file: ./secrets/operations-ca.crt
+  db_certificate:
+    file: ./secrets/db.crt
+  db_private_key:
+    file: ./secrets/db.key
+  pooler_certificate:
+    file: ./secrets/pooler.crt
+  pooler_private_key:
+    file: ./secrets/pooler.key
+  exporter_certificate:
+    file: ./secrets/exporter.crt
+  exporter_private_key:
+    file: ./secrets/exporter.key
+  flight_certificate:
+    file: ./secrets/flight.crt
+  flight_private_key:
+    file: ./secrets/flight.key
+  prometheus_certificate:
+    file: ./secrets/prometheus.crt
+  prometheus_private_key:
+    file: ./secrets/prometheus.key
+  prometheus_password:
+    file: ./secrets/prometheus_password.txt
+  monitor_password:
+    file: ./secrets/monitor_password.txt
+  metrics_password:
+    file: ./secrets/metrics_password.txt
+  backup_password:
+    file: ./secrets/backup_password.txt
+  segment_key:
+    file: ./secrets/segment.key

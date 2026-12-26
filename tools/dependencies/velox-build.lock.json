@@ -1,0 +1,126 @@
+{
+  "format_version": 1,
+  "purpose": "Build compatibility pins from the acquired Velox CMake recipes; independent of reference source acquisition HEADs.",
+  "velox": {
+    "commit": "930854bb39741cdf69d542aeb5aafcbcc266ef86",
+    "url": "https://github.com/facebookincubator/velox.git"
+  },
+  "patches": [
+    {
+      "path": "patches/velox-disable-icu.patch",
+      "sha256": "1de755be483b441ec2beb86e007b063b6d76d0e3087d29fb2667ba5d06c105f8"
+    },
+    {
+      "path": "patches/velox-folly-bundled-config.patch",
+      "sha256": "dabafa98f227337bdf1faf71534d1d131c0f5956177af7119aab495255cefe98"
+    },
+    {
+      "path": "patches/velox-optional-rpc.patch",
+      "sha256": "e20df5b67721bb2a8f8d5eac3a11ec4891c3f9a29b588f9b5f3b599f8197916f"
+    }
+  ],
+  "bundled_dependencies": [
+    {
+      "name": "fmt",
+      "version": "11.2.0",
+      "sha256": "bc23066d87ab3168f27cef3e97d545fa63314f5c79df5ea444d41d56f962c6af",
+      "recipe": "CMake/resolve_dependency_modules/fmt.cmake",
+      "url": "https://github.com/fmtlib/fmt/archive/11.2.0.tar.gz"
+    },
+    {
+      "name": "gflags",
+      "version": "2.3.0",
+      "sha256": "f619a51371f41c0ad6837b2a98af9d4643b3371015d873887f7e8d3237320b2f",
+      "recipe": "CMake/resolve_dependency_modules/gflags.cmake",
+      "url": "https://github.com/gflags/gflags/archive/refs/tags/v2.3.0.tar.gz"
+    },
+    {
+      "name": "glog",
+      "version": "0.6.0",
+      "sha256": "8a83bf982f37bb70825df71a9709fa90ea9f4447fb3c099e1d720a439d88bad6",
+      "recipe": "CMake/resolve_dependency_modules/glog.cmake",
+      "url": "https://github.com/google/glog/archive/refs/tags/v0.6.0.tar.gz"
+    },
+    {
+      "name": "absl",
+      "version": "20240116.2",
+      "sha256": "733726b8c3a6d39a4120d7e45ea8b41a434cdacde401cba500f14236c49b39dc",
+      "recipe": "CMake/resolve_dependency_modules/absl.cmake",
+      "url": "https://github.com/abseil/abseil-cpp/archive/refs/tags/20240116.2.tar.gz"
+    },
+    {
+      "name": "re2",
+      "version": "2024-07-02",
+      "sha256": "eb2df807c781601c14a260a507a5bb4509be1ee626024cb45acbd57cb9d4032b",
+      "recipe": "CMake/resolve_dependency_modules/re2.cmake",
+      "url": "https://github.com/google/re2/archive/refs/tags/2024-07-02.tar.gz"
+    },
+    {
+      "name": "simdjson",
+      "version": "4.3.0",
+      "sha256": "bf0d5fb1f6544153b50111fe644aa1f201e2d8fcf5109f17a9805dc6392974dd",
+      "recipe": "CMake/resolve_dependency_modules/simdjson.cmake",
+      "url": "https://github.com/simdjson/simdjson/archive/refs/tags/v4.3.0.tar.gz"
+    },
+    {
+      "name": "fastfloat",
+      "version": "v8.0.2",
+      "sha256": "e14a33089712b681d74d94e2a11362643bd7d769ae8f7e7caefe955f57f7eacd",
+      "recipe": "CMake/resolve_dependency_modules/fastfloat.cmake",
+      "url": "https://github.com/fastfloat/fast_float/archive/refs/tags/v8.0.2.tar.gz"
+    },
+    {
+      "name": "xsimd",
+      "version": "10.0.0",
+      "sha256": "73f818368b3a4dad92fab1b2933d93694241bd2365a6181747b2df1768f6afdd",
+      "recipe": "CMake/resolve_dependency_modules/xsimd.cmake",
+      "url": "https://github.com/xtensor-stack/xsimd/archive/refs/tags/10.0.0.tar.gz"
+    },
+    {
+      "name": "stemmer",
+      "version": "2.2.0",
+      "sha256": "b941d9fe9cf36b4e2f8d3873cd4d8b8775bd94867a1df8d8c001bb8b688377c3",
+      "recipe": "CMake/resolve_dependency_modules/stemmer.cmake",
+      "url": "https://snowballstem.org/dist/libstemmer_c-2.2.0.tar.gz"
+    },
+    {
+      "name": "folly",
+      "version": "v2026.09.07.00",
+      "sha256": "f114713009738faa49961aeaa050592a09a4c8a7b46ba9a0780d4aaba468173b",
+      "recipe": "CMake/resolve_dependency_modules/folly/CMakeLists.txt",
+      "url": "https://github.com/facebook/folly/releases/download/v2026.09.07.00/folly-v2026.09.07.00.tar.gz"
+    }
+  ],
+  "required_system_dependencies": [
+    "Boost >= 1.77: atomic, context, date_time, filesystem, program_options, regex, system, thread",
+    "OpenSSL >= 1.1.1",
+    "double-conversion >= 3.1.5",
+    "libevent",
+    "zlib",
+    "bison >= 3.0.4 (build tool)",
+    "flex >= 2.5.13 (build tool)"
+  ],
+  "full_dwio_system_dependencies": [
+    "lz4",
+    "zstd",
+    "snappy",
+    "protobuf >= 3.21.7",
+    "Arrow (libarrow.a + libarrow_testing.a)",
+    "fizz, wangle, FBThrift at v2026.09.07.00",
+    "xxhash"
+  ],
+  "excluded": [
+    "ICU",
+    "GEOS",
+    "external liblzo",
+    "DuckDB",
+    "Nimble",
+    "GPU/Wave",
+    "cloud storage SDKs",
+    "Spark functions",
+    "Iceberg functions",
+    "remote RPC execution",
+    "optional LibUnwind and LZMA"
+  ],
+  "license_verification_complete": false
+}

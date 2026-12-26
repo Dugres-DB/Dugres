@@ -1,0 +1,20 @@
+{
+  "scope": "Test-only binary dependencies; these wheels are not source-built DUGRES product components",
+  "python": "CPython 3.12 on Linux x86_64",
+  "packages": [
+    {
+      "name": "duckdb",
+      "version": "1.4.4",
+      "filename": "duckdb-1.4.4-cp312-cp312-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/2e/a3/97715bba30040572fb15d02c26f36be988d48bc00501e7ac02b1d65ef9d0/duckdb-1.4.4-cp312-cp312-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "b297eff642503fd435a9de5a9cb7db4eccb6f61d61a55b30d2636023f149855f"
+    },
+    {
+      "name": "protobuf",
+      "version": "4.25.3",
+      "filename": "protobuf-4.25.3-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/f4/d5/db585a5e8d64af6b384c7b3a63da13df2ff86933e486ba78431736c67c25/protobuf-4.25.3-py3-none-any.whl",
+      "sha256": "f0700d54bcf45424477e46a9f0944155b46fb0639d69728739c0e47bab83f2b9"
+    }
+  ]
+}

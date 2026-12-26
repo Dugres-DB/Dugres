@@ -1,0 +1,177 @@
+# SPDX-License-Identifier: MIT
+name: Build and verify
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 6 * * *'
+permissions:
+  contents: read
+concurrency:
+  group: dugres-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+env:
+  DUGRES_IMAGE: dugres/db:development
+  DUGRES_BUILDX_BUILDER: dugres-ci
+  BUILDKIT_IMAGE: moby/buildkit:v0.19.0@sha256:14aa1b4dd92ea0a4cd03a54d0c6079046ea98cd0c0ae6176bdd7036ba370cbbe
+jobs:
+  fast:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install fast test prerequisites
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ninja-build ripgrep
+      - name: Check syntax, active documentation and policy contracts
+        env:
+          DUGRES_FAST_REPORTS: ${{ runner.temp }}/dugres-fast
+        run: bash tools/ci/run-fast.sh
+      - name: Retain fast results even on failure
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: dugres-fast
+          path: ${{ runner.temp }}/dugres-fast
+          if-no-files-found: warn
+
+  native:
+    needs: fast
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        layer: [kernel, differential]
+    env:
+      DUGRES_BUILDKIT_CACHE: ${{ runner.temp }}/buildkit-cache
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: ${{ runner.temp }}/buildkit-cache
+          key: dugres-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('Dockerfile', 'versions.lock', 'requirements-clients.lock', 'tools/**/*.lock.json') }}-${{ matrix.layer }}-${{ github.sha }}
+          restore-keys: |
+            dugres-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('Dockerfile', 'versions.lock', 'requirements-clients.lock', 'tools/**/*.lock.json') }}-${{ matrix.layer }}-
+            dugres-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('Dockerfile', 'versions.lock', 'requirements-clients.lock', 'tools/**/*.lock.json') }}-
+      - name: Prepare the pinned BuildKit worker
+        run: |
+          mkdir -p "$RUNNER_TEMP/dugres-native"
+          docker buildx create --name "$DUGRES_BUILDX_BUILDER" --driver docker-container --driver-opt "image=$BUILDKIT_IMAGE" --use
+          docker buildx inspect --bootstrap >"$RUNNER_TEMP/dugres-native/buildkit.txt"
+      - name: Build the actual source-built native environment
+        run: |
+          set -euo pipefail
+          tools/build.sh build 2>&1 | tee "$RUNNER_TEMP/dugres-native/build.log"
+      - name: Execute the real native layer
+        env:
+          DUGRES_CI_LAYER: ${{ matrix.layer }}
+        run: |
+          set -euo pipefail
+          source versions.lock
+          image="dugres/build:$DUGRES_VERSION"
+          container="dugres-${DUGRES_CI_LAYER}-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          echo "DUGRES_LAYER_CONTAINER=$container" >>"$GITHUB_ENV"
+          docker image inspect --format '{{.Id}}' "$image" >"$RUNNER_TEMP/dugres-native/image-id.txt"
+          docker create --name "$container" --user postgres --entrypoint python3 "$image" /src/dugres/tools/ci/run-native-layer.py "$DUGRES_CI_LAYER"
+          docker start "$container"
+          result=$(docker wait "$container")
+          docker logs "$container" >"$RUNNER_TEMP/dugres-native/container.log" 2>&1
+          test "$result" -eq 0
+      - name: Extract native layer evidence
+        if: always()
+        run: |
+          if [[ -n "${DUGRES_LAYER_CONTAINER:-}" ]] && docker inspect "$DUGRES_LAYER_CONTAINER" >/dev/null 2>&1; then
+            docker cp "$DUGRES_LAYER_CONTAINER:/build/reports" "$RUNNER_TEMP/dugres-native/reports"
+            docker rm -f "$DUGRES_LAYER_CONTAINER"
+          fi
+      - name: Rotate the successful compiled layer export
+        if: always()
+        run: |
+          if [[ -f "${DUGRES_BUILDKIT_CACHE}-next/index.json" ]]; then
+            if [[ -d "$DUGRES_BUILDKIT_CACHE" ]]; then mv "$DUGRES_BUILDKIT_CACHE" "${DUGRES_BUILDKIT_CACHE}-previous"; fi
+            mv "${DUGRES_BUILDKIT_CACHE}-next" "$DUGRES_BUILDKIT_CACHE"
+            echo 'DUGRES_CACHE_READY=1' >>"$GITHUB_ENV"
+          fi
+      - uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        if: always() && env.DUGRES_CACHE_READY == '1'
+        with:
+          path: ${{ runner.temp }}/buildkit-cache
+          key: dugres-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('Dockerfile', 'versions.lock', 'requirements-clients.lock', 'tools/**/*.lock.json') }}-${{ matrix.layer }}-${{ github.sha }}
+      - name: Retain native results even on failure
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: dugres-native-${{ matrix.layer }}
+          path: ${{ runner.temp }}/dugres-native
+          if-no-files-found: warn
+
+  full-image:
+    needs: [fast, native]
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    env:
+      DUGRES_BUILDKIT_CACHE: ${{ runner.temp }}/buildkit-cache
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: ${{ runner.temp }}/buildkit-cache
+          key: dugres-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('Dockerfile', 'versions.lock', 'requirements-clients.lock', 'tools/**/*.lock.json') }}-image-${{ github.sha }}
+          restore-keys: |
+            dugres-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('Dockerfile', 'versions.lock', 'requirements-clients.lock', 'tools/**/*.lock.json') }}-
+      - name: Prepare the pinned BuildKit worker
+        run: |
+          mkdir -p "$RUNNER_TEMP/dugres-image"
+          docker buildx create --name "$DUGRES_BUILDX_BUILDER" --driver docker-container --driver-opt "image=$BUILDKIT_IMAGE" --use
+          docker buildx inspect --bootstrap >"$RUNNER_TEMP/dugres-image/buildkit.txt"
+      - name: Build the fully tested image and source audit
+        run: |
+          set -euo pipefail
+          python3 tools/ci/check_image_tags.py
+          tools/build.sh runtime 2>&1 | tee "$RUNNER_TEMP/dugres-image/build.log"
+          docker tag "$DUGRES_IMAGE" "dugres/db:${GITHUB_SHA}"
+          docker image inspect --format '{{.Id}}' "$DUGRES_IMAGE" >"$RUNNER_TEMP/dugres-image/image-id.txt"
+      - name: Exercise bootstrap, authentication and process recovery
+        run: python3 test/runtime_smoke.py >"$RUNNER_TEMP/dugres-image/runtime-smoke.log" 2>&1
+      - name: Enforce the strict whole-runtime license gate
+        run: |
+          set -euo pipefail
+          tools/build.sh release-check 2>&1 | tee "$RUNNER_TEMP/dugres-image/runtime-license.log"
+      - name: Extract image evidence
+        if: always()
+        run: |
+          if docker image inspect "$DUGRES_IMAGE" >/dev/null 2>&1; then
+            container=$(docker create "$DUGRES_IMAGE")
+            trap 'docker rm -f "$container" >/dev/null 2>&1 || true' EXIT
+            docker cp "$container:/opt/dugres/share/reports" "$RUNNER_TEMP/dugres-image/reports"
+          fi
+      - name: Rotate the successful compiled layer export
+        if: always()
+        run: |
+          if [[ -f "${DUGRES_BUILDKIT_CACHE}-next/index.json" ]]; then
+            if [[ -d "$DUGRES_BUILDKIT_CACHE" ]]; then mv "$DUGRES_BUILDKIT_CACHE" "${DUGRES_BUILDKIT_CACHE}-previous"; fi
+            mv "${DUGRES_BUILDKIT_CACHE}-next" "$DUGRES_BUILDKIT_CACHE"
+            echo 'DUGRES_CACHE_READY=1' >>"$GITHUB_ENV"
+          fi
+      - uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        if: always() && env.DUGRES_CACHE_READY == '1'
+        with:
+          path: ${{ runner.temp }}/buildkit-cache
+          key: dugres-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('Dockerfile', 'versions.lock', 'requirements-clients.lock', 'tools/**/*.lock.json') }}-image-${{ github.sha }}
+      - name: Retain image results even on failure
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: dugres-image
+          path: ${{ runner.temp }}/dugres-image
+          if-no-files-found: warn

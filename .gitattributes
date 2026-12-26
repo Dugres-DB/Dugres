@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+* text=auto eol=lf
+*.bat text eol=crlf
+# Unified patch context preserves exact upstream whitespace and is hash-locked.
+tools/dependencies/patches/*.patch -whitespace

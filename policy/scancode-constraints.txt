@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: MIT
+# ScanCode Toolkit 32.3.3 compatibility constraints.
+# Upstream v32.3.3 requirements.txt pins click 8.1.7, fingerprints 1.0.3,
+# and normality 2.3.3. The paired fingerprints/normality pins avoid introducing
+# the newer PyICU dependency into this scanner environment.
+# Pluggy 1.5.0 preserves class-based hookspec discovery used by plugincode 32.0.0;
+# pluggy 1.7.0 excludes these hooks and fails before scanning.
+# https://github.com/aboutcode-org/scancode-toolkit/blob/v32.3.3/requirements.txt
+# https://github.com/pytest-dev/pluggy/blob/1.5.0/src/pluggy/_manager.py
+pluggy==1.5.0
+click==8.1.7
+fingerprints==1.0.3
+normality==2.3.3

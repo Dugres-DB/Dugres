@@ -1,0 +1,137 @@
+/* SPDX-License-Identifier: MIT */
+#include <limits.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+EXEC SQL INCLUDE sqlca;
+
+static int valid_row(int position, long long identifier, int value, short indicator)
+{
+    if (position == 0) return identifier == LLONG_MIN && indicator == 0 && value == -9;
+    if (position == 1) return identifier == 0 && indicator < 0;
+    if (position == 2) return identifier == LLONG_MAX && indicator == 0 && value == 11;
+    return 0;
+}
+
+int main(void)
+{
+    EXEC SQL BEGIN DECLARE SECTION;
+    char database[128];
+    char username[128];
+    char heap_insert[160] = "INSERT INTO dugres_ecpg_heap(id,value) VALUES($1,$2)";
+    char column_insert[160] = "INSERT INTO dugres_ecpg_column(id,value) VALUES($1,$2)";
+    char access_method[32];
+    long long identifier;
+    long long heap_rows;
+    long long column_rows;
+    long long heap_nonnull;
+    long long column_nonnull;
+    long long heap_total;
+    long long column_total;
+    int value;
+    short indicator;
+    EXEC SQL END DECLARE SECTION;
+    const char *configured_database = getenv("PGDATABASE");
+    const char *configured_user = getenv("PGUSER");
+    int position;
+    int heap_cursor_rows = 0;
+    int column_cursor_rows = 0;
+    const long long identifiers[] = {LLONG_MAX, LLONG_MIN, 0};
+    const int input_values[] = {11, -9, 0};
+
+    if (!configured_database || !configured_user || !*configured_database || !*configured_user ||
+        strlen(configured_database) >= sizeof(database) ||
+        strlen(configured_user) >= sizeof(username)) {
+        fputs("Set valid PGDATABASE and PGUSER; libpq reads PGHOST, PGPORT and PGPASSFILE.\n", stderr);
+        return 2;
+    }
+    strcpy(database, configured_database);
+    strcpy(username, configured_user);
+
+    EXEC SQL WHENEVER SQLERROR GOTO sql_error;
+    EXEC SQL CONNECT TO :database USER :username;
+    EXEC SQL CREATE TABLE dugres_ecpg_heap (id bigint PRIMARY KEY, value integer);
+    EXEC SQL CREATE TABLE dugres_ecpg_column (id bigint PRIMARY KEY, value integer) USING colstore;
+    EXEC SQL SELECT a.amname INTO :access_method FROM pg_class c JOIN pg_am a ON a.oid=c.relam
+        WHERE c.oid='dugres_ecpg_column'::regclass;
+    if (strcmp(access_method, "colstore") != 0) goto assertion_error;
+    EXEC SQL PREPARE insert_heap FROM :heap_insert;
+    EXEC SQL PREPARE insert_column FROM :column_insert;
+    for (position = 0; position < 3; ++position) {
+        identifier = identifiers[position];
+        value = input_values[position];
+        indicator = position == 2 ? -1 : 0;
+        EXEC SQL EXECUTE insert_heap USING :identifier, :value :indicator;
+        EXEC SQL EXECUTE insert_column USING :identifier, :value :indicator;
+    }
+    EXEC SQL COMMIT WORK;
+
+    EXEC SQL BEGIN WORK;
+    identifier = LLONG_MAX;
+    value = 888;
+    EXEC SQL UPDATE dugres_ecpg_heap SET value = :value WHERE id = :identifier;
+    EXEC SQL UPDATE dugres_ecpg_column SET value = :value WHERE id = :identifier;
+    EXEC SQL SAVEPOINT after_update;
+    identifier = 0;
+    EXEC SQL DELETE FROM dugres_ecpg_heap WHERE id = :identifier;
+    EXEC SQL DELETE FROM dugres_ecpg_column WHERE id = :identifier;
+    EXEC SQL ROLLBACK TO SAVEPOINT after_update;
+    EXEC SQL SELECT count(*) INTO :heap_rows FROM dugres_ecpg_heap WHERE id = :identifier;
+    EXEC SQL SELECT count(*) INTO :column_rows FROM dugres_ecpg_column WHERE id = :identifier;
+    if (heap_rows != 1 || column_rows != 1) goto assertion_error;
+    identifier = LLONG_MAX;
+    EXEC SQL SELECT value INTO :value FROM dugres_ecpg_heap WHERE id = :identifier;
+    if (value != 888) goto assertion_error;
+    EXEC SQL SELECT value INTO :value FROM dugres_ecpg_column WHERE id = :identifier;
+    if (value != 888) goto assertion_error;
+    EXEC SQL ROLLBACK WORK;
+
+    EXEC SQL DECLARE heap_cursor CURSOR FOR SELECT id, value FROM dugres_ecpg_heap ORDER BY id;
+    EXEC SQL OPEN heap_cursor;
+    for (;;) {
+        EXEC SQL FETCH NEXT FROM heap_cursor INTO :identifier, :value :indicator;
+        if (sqlca.sqlcode == 100) break;
+        if (!valid_row(heap_cursor_rows, identifier, value, indicator)) goto assertion_error;
+        ++heap_cursor_rows;
+    }
+    EXEC SQL CLOSE heap_cursor;
+    EXEC SQL DECLARE column_cursor CURSOR FOR SELECT id, value FROM dugres_ecpg_column ORDER BY id;
+    EXEC SQL OPEN column_cursor;
+    for (;;) {
+        EXEC SQL FETCH NEXT FROM column_cursor INTO :identifier, :value :indicator;
+        if (sqlca.sqlcode == 100) break;
+        if (!valid_row(column_cursor_rows, identifier, value, indicator)) goto assertion_error;
+        ++column_cursor_rows;
+    }
+    EXEC SQL CLOSE column_cursor;
+    EXEC SQL SELECT count(*), count(value), sum(value)
+        INTO :heap_rows, :heap_nonnull, :heap_total FROM dugres_ecpg_heap;
+    EXEC SQL SELECT count(*), count(value), sum(value)
+        INTO :column_rows, :column_nonnull, :column_total FROM dugres_ecpg_column;
+    if (heap_cursor_rows != 3 || column_cursor_rows != 3 || heap_rows != 3 || column_rows != 3 ||
+        heap_nonnull != 2 || column_nonnull != 2 || heap_total != 2 || column_total != 2)
+        goto assertion_error;
+
+    EXEC SQL DEALLOCATE PREPARE insert_heap;
+    EXEC SQL DEALLOCATE PREPARE insert_column;
+    EXEC SQL DROP TABLE dugres_ecpg_column;
+    EXEC SQL DROP TABLE dugres_ecpg_heap;
+    EXEC SQL COMMIT WORK;
+    EXEC SQL DISCONNECT ALL;
+    puts("{\"status\":\"passed\",\"heap_rows\":3,\"column_rows\":3,\"null_rows_per_table\":1,"
+         "\"sum_per_table\":2,\"int64_bounds\":true,\"prepared_parameters\":true,"
+         "\"savepoint_rollback\":true,\"transaction_rollback\":true,\"column_access_method\":\"colstore\"}");
+    return 0;
+
+assertion_error:
+    fputs("Embedded SQL result or rollback assertion failed.\n", stderr);
+    goto cleanup_error;
+sql_error:
+    fprintf(stderr, "Embedded SQL failed with SQLSTATE %.5s.\n", sqlca.sqlstate);
+cleanup_error:
+    EXEC SQL WHENEVER SQLERROR CONTINUE;
+    EXEC SQL ROLLBACK WORK;
+    EXEC SQL DISCONNECT ALL;
+    return 1;
+}

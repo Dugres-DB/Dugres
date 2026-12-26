@@ -1,0 +1,184 @@
+// SPDX-License-Identifier: MIT
+syntax = "proto3";
+
+package dugres;
+
+// Version 1 carries a non-null signed integer batch and one aggregate.
+// PostgreSQL remains responsible for SQL parsing, snapshots, and row access.
+enum Aggregate {
+  AGGREGATE_UNSPECIFIED = 0;
+  SUM = 1;
+  COUNT = 2;
+  MIN = 3;
+  MAX = 4;
+  AVG = 5;
+}
+
+message QueryRequest {
+  uint32 version = 1;
+  uint64 query_id = 2;
+  Aggregate aggregate = 3;
+  repeated sint64 values = 4 [packed = true];
+  uint64 memory_limit_bytes = 5;
+  PlanNode plan = 6;
+  repeated SourceBatch sources = 7;
+  Snapshot snapshot = 8;
+  bool allow_spill = 9;
+  uint64 timeout_ms = 10;
+}
+
+message QueryResponse {
+  uint32 version = 1;
+  uint64 query_id = 2;
+  bool has_result = 3;
+  sint64 result = 4;
+  string error = 5;
+  RowBatch batch = 6;
+  QueryStats stats = 7;
+  string engine_backend = 8;
+}
+
+enum Type {
+  TYPE_UNSPECIFIED = 0;
+  INT64 = 1;
+  FLOAT64 = 2;
+  UTF8 = 3;
+  BOOL = 4;
+  DECIMAL = 5;
+  LIST = 6;
+}
+
+message Field {
+  string name = 1;
+  Type type = 2;
+  bool nullable = 3;
+  sint32 decimal_scale = 4;
+  // LIST has exactly one child. Recursive metadata preserves typed empty lists.
+  repeated Field children = 5;
+}
+
+message Value {
+  Type type = 1;
+  bool is_null = 2;
+  sint64 int64_value = 3;
+  double float64_value = 4;
+  // UTF8 text, or canonical unscaled base-10 text for DECIMAL values that
+  // exceed int64. DECIMAL precision is at most 38 digits; scale is 0..18.
+  string string_value = 5;
+  bool bool_value = 6;
+  sint64 decimal_unscaled = 7;
+  sint32 decimal_scale = 8;
+  repeated Value elements = 9;
+}
+
+message Row { repeated Value values = 1; }
+message RowBatch {
+  repeated Field schema = 1;
+  repeated Row rows = 2;
+}
+message SourceBatch {
+  uint64 source_id = 1;
+  RowBatch batch = 2;
+}
+message Snapshot {
+  uint64 xmin = 1;
+  uint64 xmax = 2;
+  repeated uint64 active_xids = 3;
+}
+
+enum ExprKind {
+  EXPR_UNSPECIFIED = 0;
+  COLUMN = 1;
+  LITERAL = 2;
+  CALL = 3;
+}
+message Expr {
+  ExprKind kind = 1;
+  uint32 column_index = 2;
+  Value literal = 3;
+  string function = 4;
+  repeated Expr args = 5;
+  Type result_type = 6;
+}
+message AggregateCall {
+  Aggregate function = 1;
+  Expr argument = 2;
+  bool distinct = 3;
+  string name = 4;
+  bool count_star = 5;
+  Type result_type = 6;
+  sint32 result_scale = 7;
+}
+message SortKey {
+  Expr expression = 1;
+  bool descending = 2;
+  bool nulls_first = 3;
+}
+enum PlanKind {
+  PLAN_UNSPECIFIED = 0;
+  VALUES = 1;
+  SCAN = 2;
+  FILTER = 3;
+  PROJECT = 4;
+  AGGREGATE = 5;
+  HASH_JOIN = 6;
+  SORT = 7;
+  TOP_N = 8;
+  LIMIT = 9;
+  WINDOW = 10;
+  UNION = 11;
+  UNNEST = 12;
+}
+enum JoinType {
+  INNER = 0;
+  LEFT = 1;
+  RIGHT = 2;
+  FULL = 3;
+  SEMI = 4;
+  ANTI = 5;
+}
+enum WindowFunction {
+  ROW_NUMBER = 0;
+  RANK = 1;
+  DENSE_RANK = 2;
+  // ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW, stable peer order.
+  RUNNING_SUM = 3;
+}
+message WindowCall {
+  WindowFunction function = 1;
+  repeated Expr partition_by = 2;
+  repeated SortKey order_by = 3;
+  Expr argument = 4;
+  string name = 5;
+}
+message PlanNode {
+  PlanKind kind = 1;
+  repeated PlanNode inputs = 2;
+  RowBatch batch = 3;
+  Expr predicate = 4;
+  repeated Expr projections = 5;
+  repeated Expr group_keys = 6;
+  repeated AggregateCall aggregates = 7;
+  repeated SortKey order_by = 8;
+  // LIMIT and TOP_N take exactly this many rows (zero means empty).
+  // SORT orders every row and ignores limit.
+  uint64 limit = 9;
+  uint64 offset = 10;
+  repeated uint32 left_keys = 11;
+  repeated uint32 right_keys = 12;
+  JoinType join_type = 13;
+  repeated WindowCall windows = 14;
+  // UNNEST replaces this LIST column with each element; NULL/empty lists
+  // produce no rows. An empty input requires output_schema for element type.
+  uint32 unnest_column = 15;
+  bool union_all = 16;
+  repeated Field output_schema = 17;
+  uint64 source_id = 18;
+}
+message QueryStats {
+  uint64 input_rows = 1;
+  uint64 output_rows = 2;
+  uint64 peak_memory_bytes = 3;
+  uint64 spilled_bytes = 4;
+  uint64 elapsed_us = 5;
+}

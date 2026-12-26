@@ -1,0 +1,9 @@
+{
+  "go": {
+    "version": "go1.27.4",
+    "filename": "go1.27.4.linux-amd64.tar.gz",
+    "url": "https://go.dev/dl/go1.27.4.linux-amd64.tar.gz",
+    "sha256": "7226736c2339719cda28fbf3a54d71aa63bcefe376e98cef00034268dab24840",
+    "selection": "postgres_exporter .promu.yml requires Go 1.27"
+  }
+}

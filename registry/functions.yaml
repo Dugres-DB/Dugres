@@ -1,0 +1,28 @@
+# SPDX-License-Identifier: MIT
+protocol_version: 1
+functions:
+  - name: sum
+    aggregate_id: 1
+    input: signed_integer_64
+    output: signed_integer_64
+    empty_result: null
+    overflow: error_when_final_sum_exceeds_signed_integer_64
+    postgresql_entrypoint: dugres_sum
+  - name: count
+    aggregate_id: 2
+    input: signed_integer_64
+    output: signed_integer_64
+    empty_result: 0
+    postgresql_entrypoint: dugres_count
+  - name: min
+    aggregate_id: 3
+    input: signed_integer_64
+    output: signed_integer_64
+    empty_result: null
+    postgresql_entrypoint: null
+  - name: max
+    aggregate_id: 4
+    input: signed_integer_64
+    output: signed_integer_64
+    empty_result: null
+    postgresql_entrypoint: null

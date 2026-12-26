@@ -1,0 +1,35 @@
+# DUGRES patch for Velox 930854bb39741cdf69d542aeb5aafcbcc266ef86, after prior locked patches.
+# Make remote RPC execution optional while retaining all local execution operators.
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -174,6 +174,7 @@
+ option(VELOX_ENABLE_GEO "Enable Geospatial support" ON)
+ option(VELOX_ENABLE_ICU "Enable ICU-backed RE2 Unicode properties" ON)
+ option(VELOX_ENABLE_REMOTE_FUNCTIONS "Enable remote function support" OFF)
++option(VELOX_ENABLE_RPC "Build remote RPC execution operators" ON)
+ option(
+   VELOX_ENABLE_LOCAL_RUNNER_SERVICE
+   "Enable LocalRunnerService and VeloxQueryRunner for expression fuzzer regression testing"
+@@ -808,7 +809,8 @@
+ endif()
+ 
+ # FBThrift is required by remote functions and LocalRunnerService.
+-if(VELOX_ENABLE_REMOTE_FUNCTIONS OR VELOX_ENABLE_PARQUET OR VELOX_ENABLE_LOCAL_RUNNER_SERVICE)
++if(VELOX_ENABLE_REMOTE_FUNCTIONS OR VELOX_ENABLE_PARQUET OR VELOX_ENABLE_LOCAL_RUNNER_SERVICE
++   OR (VELOX_ENABLE_EXEC AND VELOX_ENABLE_RPC))
+   set(VELOX_NEEDS_FBTHRIFT ON)
+ endif()
+ 
+--- a/velox/exec/CMakeLists.txt
++++ b/velox/exec/CMakeLists.txt
+@@ -339,7 +339,9 @@
+ if(VELOX_ENABLE_PYTHON_CALL)
+   add_subdirectory(python)
+ endif()
+-add_subdirectory(rpc)
++if(VELOX_ENABLE_RPC)
++  add_subdirectory(rpc)
++endif()
+ add_subdirectory(trace)
+ add_subdirectory(window)
+ 

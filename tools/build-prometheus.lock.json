@@ -1,0 +1,24 @@
+{
+  "go": {
+    "version": "go1.27.4",
+    "filename": "go1.27.4.linux-amd64.tar.gz",
+    "url": "https://go.dev/dl/go1.27.4.linux-amd64.tar.gz",
+    "sha256": "7226736c2339719cda28fbf3a54d71aa63bcefe376e98cef00034268dab24840",
+    "selection": "The pinned Prometheus .promu.yml requires Go 1.27"
+  },
+  "node": {
+    "version": "24.21.0",
+    "filename": "node-v24.21.0-linux-x64.tar.xz",
+    "url": "https://nodejs.org/dist/v24.21.0/node-v24.21.0-linux-x64.tar.xz",
+    "sha256": "fd8e59d5a511510f6a298afb548f18c7d2b1be404d8b4a27d94fbe49f56cb2d6",
+    "checksum_manifest_url": "https://nodejs.org/dist/v24.21.0/SHASUMS256.txt",
+    "checksum_manifest_sha256": "f410428039e2c922a14058df067a4482691c9304a5c01a75847f9f3f2d3307f6"
+  },
+  "pnpm": {
+    "version": "11.25.0",
+    "filename": "pnpm-11.25.0.tgz",
+    "url": "https://registry.npmjs.org/pnpm/-/pnpm-11.25.0.tgz",
+    "integrity": "sha512-XN6SW08HX3Jetx+64YpC/+eEUkeJ8ZthxzHLhyHsKKruFg4BqNWvT+2ypCzb8wDv4j2zVrDUoXtNY+EfirfJVg=="
+  },
+  "notes": "Build tools only. Go follows the pinned upstream .promu.yml, Node follows web/ui/.nvmrc, and pnpm11.25.0 satisfies the pinned CI constraint below13 while avoiding excluded11.12.0. Full upstream UI lockfiles and Go module checksums remain authoritative."
+}

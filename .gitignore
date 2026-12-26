@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: MIT
+.env
+secrets/
+build/
+_build/
+reports/
+__pycache__/
+*.pyc
+*.o
+*.so
+*.a
+*.bc
+*.tar
+*.tar.gz
+*.tar.zst
+src/pvbridge/generated/

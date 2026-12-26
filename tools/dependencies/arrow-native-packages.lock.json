@@ -1,0 +1,252 @@
+{
+  "purpose": "SHA-256 locked, user-extracted Debian13 native development prerequisites for Arrow19 source compilation; not source-built dependencies or release artifacts.",
+  "base_url": "https://deb.debian.org/debian/",
+  "index_evidence": {
+    "url": "https://deb.debian.org/debian/dists/trixie/main/binary-amd64/Packages.xz",
+    "sha256": "be3d7d96a040eda0505c1808cccc67f183bbc05dff0842c50f88e6c396557412"
+  },
+  "packages": [
+    {
+      "Package": "libgrpc++-dev",
+      "Version": "1.51.1-6",
+      "Filename": "pool/main/g/grpc/libgrpc++-dev_1.51.1-6_amd64.deb",
+      "SHA256": "b92acba8691c099306b86469bd88561baa9b787e5aec0ea660ab3d1da2fad12e",
+      "Size": "639312"
+    },
+    {
+      "Package": "libgrpc-dev",
+      "Version": "1.51.1-6",
+      "Filename": "pool/main/g/grpc/libgrpc-dev_1.51.1-6_amd64.deb",
+      "SHA256": "be63b48e48b693a2660aa1ff89ddc92396b662b600054b8bc7e57849c0289b65",
+      "Size": "4738136"
+    },
+    {
+      "Package": "libgrpc++1.51t64",
+      "Version": "1.51.1-6",
+      "Filename": "pool/main/g/grpc/libgrpc++1.51t64_1.51.1-6_amd64.deb",
+      "SHA256": "af6c139e11d81f828e4e57cc027aeffe3379d3516586408d7fd88a98b1b26ed9",
+      "Size": "497196"
+    },
+    {
+      "Package": "libgrpc29t64",
+      "Version": "1.51.1-6",
+      "Filename": "pool/main/g/grpc/libgrpc29t64_1.51.1-6_amd64.deb",
+      "SHA256": "8d7dfdca30c13995a76bbbb36a3e4d245056b800c7f23fda8fd80a01b7307fc6",
+      "Size": "2859180"
+    },
+    {
+      "Package": "protobuf-compiler-grpc",
+      "Version": "1.51.1-6",
+      "Filename": "pool/main/g/grpc/protobuf-compiler-grpc_1.51.1-6_amd64.deb",
+      "SHA256": "d0188dfc5ec03568dede313506037bf11acdf15c04c8f83b09d10997e0b5cb32",
+      "Size": "41132"
+    },
+    {
+      "Package": "libabsl-dev",
+      "Version": "20240722.0-4",
+      "Filename": "pool/main/a/abseil/libabsl-dev_20240722.0-4_amd64.deb",
+      "SHA256": "5036eacaaa092524fa2fdb2ae6ce0db188ee2c6a742dc3d6986151ab2dfc8a92",
+      "Size": "1250848"
+    },
+    {
+      "Package": "libabsl20240722",
+      "Version": "20240722.0-4",
+      "Filename": "pool/main/a/abseil/libabsl20240722_20240722.0-4_amd64.deb",
+      "SHA256": "78c6d7692890990a27cb1d5bbd95b7bfe47a4183ffafec5b30f689f9b58ec6f7",
+      "Size": "491548"
+    },
+    {
+      "Package": "libre2-dev",
+      "Version": "20240702-3+b1",
+      "Filename": "pool/main/r/re2/libre2-dev_20240702-3+b1_amd64.deb",
+      "SHA256": "feaa00a81f873c0121b16d910903ff0604889dbf8c8f7a4cc2482c72e6c9e0f6",
+      "Size": "227872"
+    },
+    {
+      "Package": "libre2-11",
+      "Version": "20240702-3+b1",
+      "Filename": "pool/main/r/re2/libre2-11_20240702-3+b1_amd64.deb",
+      "SHA256": "128136b987e90b41d1ace03348fcf42fbfb9fec8bb9294332b13eaeadfec4062",
+      "Size": "168920"
+    },
+    {
+      "Package": "libthrift-dev",
+      "Version": "0.19.0-4+b1",
+      "Filename": "pool/main/t/thrift/libthrift-dev_0.19.0-4+b1_amd64.deb",
+      "SHA256": "2378557fd99cf25b131733216a63376adb20e9ed74a2c16ea3ae428609aba7cf",
+      "Size": "530388"
+    },
+    {
+      "Package": "libthrift-0.19.0t64",
+      "Version": "0.19.0-4+b1",
+      "Filename": "pool/main/t/thrift/libthrift-0.19.0t64_0.19.0-4+b1_amd64.deb",
+      "SHA256": "8b92cd8dc5066fd150d65f691b181a996e6aa5cd906e9627a97a233ddbd42dbe",
+      "Size": "379688"
+    },
+    {
+      "Package": "libc-ares-dev",
+      "Version": "1.34.9-1~deb13u1",
+      "Filename": "pool/main/c/c-ares/libc-ares-dev_1.34.9-1~deb13u1_amd64.deb",
+      "SHA256": "3b60750a4cc2ee94c16723d6f67e8294da04036affc0edb9db045205f6b9f0d9",
+      "Size": "239552"
+    },
+    {
+      "Package": "libcares2",
+      "Version": "1.34.9-1~deb13u1",
+      "Filename": "pool/main/c/c-ares/libcares2_1.34.9-1~deb13u1_amd64.deb",
+      "SHA256": "acbe0ab2f6e5b41aabf9e03b6a65ca3fb0d48aeccc4550c418e3349b3008360a",
+      "Size": "102504"
+    },
+    {
+      "Package": "liblz4-dev",
+      "Version": "1.10.0-4",
+      "Filename": "pool/main/l/lz4/liblz4-dev_1.10.0-4_amd64.deb",
+      "SHA256": "b56779767ce81a4648f9b78a5ebce8264f14af2ac28dccd6896eb0402c685b2a",
+      "Size": "88404"
+    },
+    {
+      "Package": "liblz4-1",
+      "Version": "1.10.0-4",
+      "Filename": "pool/main/l/lz4/liblz4-1_1.10.0-4_amd64.deb",
+      "SHA256": "c31ec4c7c82755a38b2f3fe066fc0c5518cc91a601a268fbcd19bdacb1f22e1e",
+      "Size": "63900"
+    },
+    {
+      "Package": "libxxhash-dev",
+      "Version": "0.8.3-2",
+      "Filename": "pool/main/x/xxhash/libxxhash-dev_0.8.3-2_amd64.deb",
+      "SHA256": "c67517ebeb2f66cc4262dc476b4c7decc2b738a6d031e4869ca6bb726a75f645",
+      "Size": "80960"
+    },
+    {
+      "Package": "libxxhash0",
+      "Version": "0.8.3-2",
+      "Filename": "pool/main/x/xxhash/libxxhash0_0.8.3-2_amd64.deb",
+      "SHA256": "81da7064d56fc044f5db4bb3c1e80ff50a4986dcbbf80d958eeca565b44c157f",
+      "Size": "27096"
+    },
+    {
+      "Package": "libsnappy-dev",
+      "Version": "1.2.2-1",
+      "Filename": "pool/main/s/snappy/libsnappy-dev_1.2.2-1_amd64.deb",
+      "SHA256": "ecfcbb8499eb6c1d8e27e85b5ac53a33706effb71ec9b1817a1e53f864a275ed",
+      "Size": "43944"
+    },
+    {
+      "Package": "libsnappy1v5",
+      "Version": "1.2.2-1",
+      "Filename": "pool/main/s/snappy/libsnappy1v5_1.2.2-1_amd64.deb",
+      "SHA256": "53ec5f1050d64375a63cd1c30ee4a6d21ef0cfd485f9999aa0b70dd424ca3465",
+      "Size": "29252"
+    },
+    {
+      "Package": "libprotobuf-dev",
+      "Version": "3.21.12-11+deb13u1",
+      "Filename": "pool/main/p/protobuf/libprotobuf-dev_3.21.12-11+deb13u1_amd64.deb",
+      "SHA256": "c0328550b6ccd7b09d4e50bc2b325a43638bf8fa5f74148ab6e63d49af7543f3",
+      "Size": "1329372"
+    },
+    {
+      "Package": "protobuf-compiler",
+      "Version": "3.21.12-11+deb13u1",
+      "Filename": "pool/main/p/protobuf/protobuf-compiler_3.21.12-11+deb13u1_amd64.deb",
+      "SHA256": "62c6085aeeb8cbcb16747fcf7170aaddcff344874a3aa60a272e423cbeb89b3a",
+      "Size": "84956"
+    },
+    {
+      "Package": "libprotobuf32t64",
+      "Version": "3.21.12-11+deb13u1",
+      "Filename": "pool/main/p/protobuf/libprotobuf32t64_3.21.12-11+deb13u1_amd64.deb",
+      "SHA256": "38c43ec79a043d2b2659fed321725049a7e457096a66691cf6eb0d3a1a8f0e85",
+      "Size": "981280"
+    },
+    {
+      "Package": "libprotobuf-lite32t64",
+      "Version": "3.21.12-11+deb13u1",
+      "Filename": "pool/main/p/protobuf/libprotobuf-lite32t64_3.21.12-11+deb13u1_amd64.deb",
+      "SHA256": "74ed82b17475a1411ac79b27bd8b0223b3727d55660f77b8a5f6d5598e2dd7c2",
+      "Size": "274600"
+    },
+    {
+      "Package": "libprotoc32t64",
+      "Version": "3.21.12-11+deb13u1",
+      "Filename": "pool/main/p/protobuf/libprotoc32t64_3.21.12-11+deb13u1_amd64.deb",
+      "SHA256": "8a96715498f10f8e166411248164448c9a892fa1d5b25f1e02a93ea668fa72aa",
+      "Size": "922092"
+    },
+    {
+      "Package": "libboost1.83-dev",
+      "Version": "1.83.0-4.2",
+      "Filename": "pool/main/b/boost1.83/libboost1.83-dev_1.83.0-4.2_amd64.deb",
+      "SHA256": "1f11fc6fb2ffe9378a0f0ebc8f2fd9223fb958b4a40bb9381c67a8857d947ca3",
+      "Size": "10588968"
+    },
+    {
+      "Package": "libboost-filesystem1.83-dev",
+      "Version": "1.83.0-4.2",
+      "Filename": "pool/main/b/boost1.83/libboost-filesystem1.83-dev_1.83.0-4.2_amd64.deb",
+      "SHA256": "9a50fa4c8da94cef192a9139a9d26961689f8bc901ea4fdd5e5a912581f4a135",
+      "Size": "297460"
+    },
+    {
+      "Package": "libboost-filesystem1.83.0",
+      "Version": "1.83.0-4.2",
+      "Filename": "pool/main/b/boost1.83/libboost-filesystem1.83.0_1.83.0-4.2_amd64.deb",
+      "SHA256": "6b587623a4fd1824613e7ee02ba35b84cd9534b520b7f3d08d15f9ed85f28cf3",
+      "Size": "281648"
+    },
+    {
+      "Package": "libboost-system1.83-dev",
+      "Version": "1.83.0-4.2",
+      "Filename": "pool/main/b/boost1.83/libboost-system1.83-dev_1.83.0-4.2_amd64.deb",
+      "SHA256": "ac60c2e1bdee779633fad66212b638bf77ddf1e99d650d06bd65ac55577e9839",
+      "Size": "231676"
+    },
+    {
+      "Package": "libboost-system1.83.0",
+      "Version": "1.83.0-4.2",
+      "Filename": "pool/main/b/boost1.83/libboost-system1.83.0_1.83.0-4.2_amd64.deb",
+      "SHA256": "a453edc44ae53303495d6e123b3ea659431849dd52b075459518cfffc49ff179",
+      "Size": "230532"
+    },
+    {
+      "Package": "libgflags-dev",
+      "Version": "2.2.2-2",
+      "Filename": "pool/main/g/gflags/libgflags-dev_2.2.2-2_amd64.deb",
+      "SHA256": "055ca9ee17b57159926eea04ee32da8d3332c4e24e3bf028276d89106a75418a",
+      "Size": "100112"
+    },
+    {
+      "Package": "libgflags2.2",
+      "Version": "2.2.2-2",
+      "Filename": "pool/main/g/gflags/libgflags2.2_2.2.2-2_amd64.deb",
+      "SHA256": "288af17a1d3a0955f56c8347ea81bd33534add8b22c5b1b4771d8ac1c85b5ba0",
+      "Size": "83452"
+    },
+    {
+      "Package": "libxsimd-dev",
+      "Version": "13.2.0-1",
+      "Filename": "pool/main/x/xsimd/libxsimd-dev_13.2.0-1_amd64.deb",
+      "SHA256": "60878acfc02bfca76e8c31d53a1b9fdff490c319e53f620f4327c9786eaf631f",
+      "Size": "133496"
+    },
+    {
+      "Package": "xtl-dev",
+      "Version": "0.7.7-1",
+      "Filename": "pool/main/x/xtl/xtl-dev_0.7.7-1_all.deb",
+      "SHA256": "1ac50215055cd36e6dc5efbd1c1873db936cdfa1670e3ea584d2fac8b106c805",
+      "Size": "90264"
+    }
+  ],
+  "additional_index_evidence": [
+    {
+      "url": "https://deb.debian.org/debian/dists/trixie/main/binary-amd64/Packages.xz",
+      "sha256": "be3d7d96a040eda0505c1808cccc67f183bbc05dff0842c50f88e6c396557412",
+      "retrieved_at": "2026-12-06T18:04:18.519830+00:00",
+      "packages": [
+        "libxxhash-dev",
+        "libxxhash0"
+      ]
+    }
+  ]
+}

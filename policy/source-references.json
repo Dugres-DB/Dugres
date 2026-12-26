@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "scanner_version": "32.3.3",
+  "files": [
+    {
+      "path": "Dockerfile",
+      "sha256": "dcfb5b968c842b2da751ca86eb888c981801111456ac094e3723a7f89b6be748",
+      "reason": "Reviewed command arguments and comments describe formats and policy restrictions.",
+      "match_fingerprints": [
+        "4f035cdc1a43b052178f0b1050bff3ed72c7006796420bf258dccd660e3744c2",
+        "ff6bae9dd5463f252a7be8852f85228a45accc76da33bd476408e352549609f7",
+        "a1e89bb3217d5b1008db31516a9d6f02478973fdc5fd33002b76eacf458583d4",
+        "86b2938e84cd2362041df8816b5659db79eb94a2b084e57a6a30a1c6e347a4bd"
+      ]
+    },
+    {
+      "path": "docs/supply-chain.md",
+      "sha256": "7fe9880f4b62bf526c70c87ac475d1c08d10e8a2b938413bcefbe0f8be1c33ae",
+      "reason": "Reviewed documentation describes policy decisions and incompatible dependency terms.",
+      "match_fingerprints": [
+        "cdf25648d2d146f6a21228c577c6fbcbce75938eb7eda07bf614bbf748389cf8",
+        "2c26b04fc74e9f879f43032ae89797fec4ad881292a11a5122ae679d040c0d6c",
+        "f8083f2c16236a82c2e1d6600252ec3fddc86e2bfec8ef1edf45aec7ec322c7a",
+        "01888d6c746c908d48f94e8527a655cc7b383dca1d38365add716a86d8fc3251",
+        "47cd40db95e5f5203568d2b0f792bd392ea1eea375de7d27245b22d614a823fa",
+        "3b575bdb0a52cf26672ee4ff5e5b7fae5410364278f4caf71ee1e3dbce343b06",
+        "98e16ab4fea15c5f5bdcb4f8fe3641a94a00cd563f5f30e84fcd1c0b72a3b3a1",
+        "af72e729c0e080e8861eb3ed5b1ff39397d1b4bb5d991e505e6fc2a3c1ce8518",
+        "1b059308628847cf4052a520ca419e09bd5121a19b8f97faf561233fb817ff8c",
+        "8ead07dc8abfdcbe450133b3fc5f386f34a79353aed5b2042ab11e26a7c7adc1",
+        "d33c9a44fb2f4cd171b75140b79d69cc829bd4bc62303b1e85f6d6d8cd01be6c",
+        "205f524a42ed2c3ccc25e8cf3d799040da4e85d5cea048a66376dfde7b79772f",
+        "4ba9b62dd881531b81bc29d59377f5cd754c0c388470e9cb4aa4e0f420ff3ada",
+        "8929339c7839f6b2e3643828d7fd62ff28e2c4d6e2b1f08e408b9359bb0fec95",
+        "f42130aa27cfd065e50c83ff2f2404d2a51b72f79b769b2045d42b5a4e12d489"
+      ]
+    },
+    {
+      "path": "policy/allowed-licenses.txt",
+      "sha256": "79d361962677c7f38fdcec4f0893041c071b2e4b064068bcd1aa92184708ba4f",
+      "reason": "Reviewed allowlist data and exception explanation identify policy inputs.",
+      "match_fingerprints": [
+        "463324dcde2bae24b84c9eb44600bd5055e8964cd35f1990e9ff23342315ab7f",
+        "b15d5ddd58fb3858f11b01cdf052189aa1345e7c672ca4082e3ddc10bb85aa92"
+      ]
+    },
+    {
+      "path": "tools/ci/license_gate.py",
+      "sha256": "2dffc987b251e9393577b56b9bb8eb6f0703c3fca93be62f0af765860075c85d",
+      "reason": "Reviewed checker constants are policy data used to reject or qualify inputs.",
+      "match_fingerprints": [
+        "e8b17e95c14c44daf40b4e716b14c5f35532188f64a705d3468dbb2aa39c0a0d",
+        "8bb68837e88aed55d80dc02e14c930318610db523b1eb558979e6aeeab9573e5",
+        "f869007aefa3a6a4620eae9c5a9ce38a5ddc792ef7cd7749e122843ce95317cb"
+      ]
+    },
+    {
+      "path": "tools/ci/project_sbom.py",
+      "sha256": "0f55c482120606e13a95f1f88c09b09fcdd5515a417c9dcf59155c7c4294b4fa",
+      "reason": "Reviewed metadata and manifest paths name data files rather than grant terms.",
+      "match_fingerprints": [
+        "16c71cd07a61a60c23fd39bec9c365b2b554b986402b2ac3403af2cac7cd9fbb",
+        "def55781ac307a79ce092185142af735f031e96031f6d8c2fa028405b96a8a2e"
+      ]
+    },
+    {
+      "path": "tools/ci/test_license_gate.py",
+      "sha256": "82959b6eda3784763c235d2a02b456161c46056830a342f871cb664d9e01e8d5",
+      "reason": "Reviewed negative test fixtures exercise rejected and compound policy inputs.",
+      "match_fingerprints": [
+        "e0e7943fc4e9087c755416eb5ddd495f5c4fff99a712e6ce29c3afd7eebd87d1",
+        "0ff9f90f2ae1b910b1ef4c1e7fb5d4def0346a169b303fde13f74542cafba3be",
+        "601b34f80bef134535f65f5ab36821b687fe010214e7baa4afe9019fd8792c8c",
+        "5a2ffa2a74842bc08df1d309cead63bb7a8040e46c50d381c36381af11b6735e",
+        "49ab30e4287024bb9f8197f5cb54128f0c44ddedf33602db78f542446c69388f",
+        "bf13eebe610c225a66d2be63b4b4f5698c0b1c420cd6d37643462b66a39dbaba",
+        "e1a165a7f02acb877433b9a2d09e27b56a2c90c9d69125e2f20e93e202c7700a",
+        "869c43f1cbf9bcf4011b67e5047cbef5a23b5f1d4be65def4272fa71be24ffa9",
+        "784a3dec58786c429805afbaa1ebee3fbae3466e3c5956efdbed13c666c63ebf",
+        "f1b467dc49cbc00636366528535249baf20136b066ffda9e4b2703885a712beb",
+        "bd49576e23e1a2f6ae100d017bda6fda9dd67fcfd537404948c88b6061a05f51",
+        "8f982dbf6aee0e062c3b8d6c33616b090a32397354718a89a991198ab4c125ed",
+        "f36bb3a827023b6e6cd1a3ada2e7d5c3bf347bad12b8b4300207931922ac2e01",
+        "c8668ffbf28c0c9502db2efa53b64ab5f2a7e32d1cedfb75f76117d0e1d3fbaa",
+        "b411f42d0e7dafe9b32642e6e209d49fa625e0c1cc7707d7ad76464369c1c7a7",
+        "1c469ac4a5eb2b2193caae849ad872de850671ffaad06e6b3ddffbcabe970510",
+        "880b9ec17c9420faafb1e94baa34360d6739526f9f64976e8e0e49dccbaeb5c0",
+        "045dd77d9b38332edb6045306f1e9b5928aeda576022062cf7d81983531e480c",
+        "93c496b34e1cdefbe144484e555ea86937923d0d3aacbcf81b37cc965faccd58",
+        "45c150635c171a22b6cdf202c1d6c0f2b90a567f75fd9c593efb179c56500dee",
+        "3474a0f758ef9f6d5f58236fa70d7bc3fbec6b99697b4984634258ec5cdd66fc",
+        "96495b1076d119d17fecb77a6842f4139ab1c0038a658cd7ccf0e0a4671db880",
+        "f4515ac36d8e8cb69f561e2a27f17c3ac6462a2b8c1ad8bfc1cfa67b1f2a2855",
+        "28cbb1805e87c0f2f7ec7acf47ddbee47e657c38de6c8aa4835e40918c179601",
+        "d9bf63f3e5a3f11accdfab12cdb9c4484dd358efaa7db3e8f64917320ed044e9",
+        "ed1b4a81a2bd17b36dac473d8def6b56935847a30738e97c79b4a27da928aebe",
+        "b4e9c0826117ba8a6f3b7ab862ba3057a7ba90010802304f349bd9c3f97e8ce7",
+        "b43c66766a5d13fae69bd692bc892c5bdfc6abb2d735d2aa3d74367e6afdbd6d",
+        "d3aab789c59ce45dc3d21b4b8ba9698095245799b142292b2902568ce8aeb1a6",
+        "248464e6bde12929e0bf7265a908cc668902d41dd9667fee7c2fbe66da9aeeda",
+        "1fb32e5be8f5edc267ad860750c8bc1b8090d815c2c43cc70fade94125703585"
+      ]
+    }
+  ]
+}

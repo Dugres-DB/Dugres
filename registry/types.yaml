@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+protocol_version: 1
+types:
+  - name: signed_integer_64
+    postgresql_type: bigint
+    protobuf_type: sint64
+    null_handling: The PostgreSQL bridge removes null values before transmission.

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "dependencies": [
+    {
+      "purl": "pkg:github/actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+      "license": "MIT",
+      "source_url": "https://github.com/actions/checkout/blob/11bd71901bbe5b1630ceea73d27597364c9af683/LICENSE",
+      "license_file": "policy/licenses/github-actions-MIT.txt",
+      "sha256": "3e855ffa704114a51628ef8f0bf3aeb41728adf9d9070e263bf58aa5640b0eb5",
+      "git_blob_sha1": "a67dca8b4f65d6bd351f6b1e333ce2cd84d843a5"
+    },
+    {
+      "purl": "pkg:github/actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+      "license": "MIT",
+      "source_url": "https://github.com/actions/upload-artifact/blob/ea165f8d65b6e75b540449e92b4886f43607fa02/LICENSE",
+      "license_file": "policy/licenses/github-actions-MIT.txt",
+      "sha256": "3e855ffa704114a51628ef8f0bf3aeb41728adf9d9070e263bf58aa5640b0eb5",
+      "git_blob_sha1": "a67dca8b4f65d6bd351f6b1e333ce2cd84d843a5"
+    }
+  ]
+}

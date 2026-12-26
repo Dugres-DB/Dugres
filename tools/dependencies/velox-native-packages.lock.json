@@ -1,0 +1,269 @@
+{
+  "purpose": "Unprivileged Debian 13 native development prerequisites; not release artifacts. Exact .deb contents are extracted without package installation.",
+  "packages": [
+    {
+      "Package": "bison",
+      "Version": "2:3.8.2+dfsg-1+b2",
+      "Filename": "pool/main/b/bison/bison_3.8.2+dfsg-1+b2_amd64.deb",
+      "SHA256": "ce6eb1f7aad18850e32d223a68f54bcbe756d74f138c8ec5460ad9d220f4d335",
+      "Size": "1169636",
+      "Installed-Size": "3118"
+    },
+    {
+      "Package": "flex",
+      "Version": "2.6.4-8.2+b4",
+      "Filename": "pool/main/f/flex/flex_2.6.4-8.2+b4_amd64.deb",
+      "SHA256": "75f963765232c356d0a2fb70e780dfa9de2425aca036ec60eefb7fc98a2c905b",
+      "Size": "423136",
+      "Installed-Size": "1239"
+    },
+    {
+      "Package": "libboost-atomic1.83-dev",
+      "Version": "1.83.0-4.2",
+      "Filename": "pool/main/b/boost1.83/libboost-atomic1.83-dev_1.83.0-4.2_amd64.deb",
+      "SHA256": "d10e48cc19a8d693a87f03030854d37fc4809baab059ebb2e8b2ed4a99cb805c",
+      "Size": "235544",
+      "Installed-Size": "2167"
+    },
+    {
+      "Package": "libboost-atomic1.83.0",
+      "Version": "1.83.0-4.2",
+      "Filename": "pool/main/b/boost1.83/libboost-atomic1.83.0_1.83.0-4.2_amd64.deb",
+      "SHA256": "2b612ebd5a7d9bfcd395af58c05b1b55e9e83f4b93db182fb269dd8478d27e54",
+      "Size": "234080",
+      "Installed-Size": "2162"
+    },
+    {
+      "Package": "libboost-chrono1.83-dev",
+      "Version": "1.83.0-4.2",
+      "Filename": "pool/main/b/boost1.83/libboost-chrono1.83-dev_1.83.0-4.2_amd64.deb",
+      "SHA256": "4b9729862d76f52c395983d4ec29066e411bf12bca172a2cbb2e3827b2f8e82d",
+      "Size": "245680",
+      "Installed-Size": "2306"
+    },
+    {
+      "Package": "libboost-chrono1.83.0t64",
+      "Version": "1.83.0-4.2",
+      "Filename": "pool/main/b/boost1.83/libboost-chrono1.83.0t64_1.83.0-4.2_amd64.deb",
+      "SHA256": "59ffe41ccadbaba0701ab17e77830022d7a0c9b7f5bf3f8d685c3f5dcb86bfc5",
+      "Size": "240268",
+      "Installed-Size": "2183"
+    },
+    {
+      "Package": "libboost-context1.83-dev",
+      "Version": "1.83.0-4.2",
+      "Filename": "pool/main/b/boost1.83/libboost-context1.83-dev_1.83.0-4.2_amd64.deb",
+      "SHA256": "038dd9512fc71036d7f98df038ac6a910a8273d52f7070b719c2af859bab5378",
+      "Size": "232676",
+      "Installed-Size": "2160"
+    },
+    {
+      "Package": "libboost-context1.83.0",
+      "Version": "1.83.0-4.2",
+      "Filename": "pool/main/b/boost1.83/libboost-context1.83.0_1.83.0-4.2_amd64.deb",
+      "SHA256": "95951c6f8509608a53f26d4ac3015c326867a43b22b1004c387ff0dad6558510",
+      "Size": "231496",
+      "Installed-Size": "2158"
+    },
+    {
+      "Package": "libboost-date-time1.83-dev",
+      "Version": "1.83.0-4.2",
+      "Filename": "pool/main/b/boost1.83/libboost-date-time1.83-dev_1.83.0-4.2_amd64.deb",
+      "SHA256": "37a186258ebd043d33b8cc5f1f7b4e2b6107ee1b6631e9084ec37dd46bed83c8",
+      "Size": "239308",
+      "Installed-Size": "2164"
+    },
+    {
+      "Package": "libboost-date-time1.83.0",
+      "Version": "1.83.0-4.2",
+      "Filename": "pool/main/b/boost1.83/libboost-date-time1.83.0_1.83.0-4.2_amd64.deb",
+      "SHA256": "5e13c1cf49e2f7e5fafdaf6687c6d6783ccd7e1ffb30e3171a0f0ed80083ba7e",
+      "Size": "230316",
+      "Installed-Size": "2158"
+    },
+    {
+      "Package": "libboost-filesystem1.83-dev",
+      "Version": "1.83.0-4.2",
+      "Filename": "pool/main/b/boost1.83/libboost-filesystem1.83-dev_1.83.0-4.2_amd64.deb",
+      "SHA256": "9a50fa4c8da94cef192a9139a9d26961689f8bc901ea4fdd5e5a912581f4a135",
+      "Size": "297460",
+      "Installed-Size": "2569"
+    },
+    {
+      "Package": "libboost-filesystem1.83.0",
+      "Version": "1.83.0-4.2",
+      "Filename": "pool/main/b/boost1.83/libboost-filesystem1.83.0_1.83.0-4.2_amd64.deb",
+      "SHA256": "6b587623a4fd1824613e7ee02ba35b84cd9534b520b7f3d08d15f9ed85f28cf3",
+      "Size": "281648",
+      "Installed-Size": "2299"
+    },
+    {
+      "Package": "libboost-program-options1.83-dev",
+      "Version": "1.83.0-4.2",
+      "Filename": "pool/main/b/boost1.83/libboost-program-options1.83-dev_1.83.0-4.2_amd64.deb",
+      "SHA256": "d4086487f60aafffce183184d7cdf34d08537576732c56d51bd6f74d9c077195",
+      "Size": "375444",
+      "Installed-Size": "3279"
+    },
+    {
+      "Package": "libboost-program-options1.83.0",
+      "Version": "1.83.0-4.2",
+      "Filename": "pool/main/b/boost1.83/libboost-program-options1.83.0_1.83.0-4.2_amd64.deb",
+      "SHA256": "dc5fa835e9362fd3d285ccb0aeaecada4954b9a2ccf765891af868482edeb6f4",
+      "Size": "347316",
+      "Installed-Size": "2579"
+    },
+    {
+      "Package": "libboost-regex1.83-dev",
+      "Version": "1.83.0-4.2",
+      "Filename": "pool/main/b/boost1.83/libboost-regex1.83-dev_1.83.0-4.2_amd64.deb",
+      "SHA256": "96190dddfe51cce68c5fcae31b99fff24c943b266c41ad473623ef2e7557f9b3",
+      "Size": "346056",
+      "Installed-Size": "2885"
+    },
+    {
+      "Package": "libboost-regex1.83.0",
+      "Version": "1.83.0-4.2",
+      "Filename": "pool/main/b/boost1.83/libboost-regex1.83.0_1.83.0-4.2_amd64.deb",
+      "SHA256": "e4d58b5ae30bb30a7701016dc25dd316878001a8e1a76e5afadd49ccc8d425d3",
+      "Size": "329688",
+      "Installed-Size": "2496"
+    },
+    {
+      "Package": "libboost-serialization1.83-dev",
+      "Version": "1.83.0-4.2",
+      "Filename": "pool/main/b/boost1.83/libboost-serialization1.83-dev_1.83.0-4.2_amd64.deb",
+      "SHA256": "c1c71dfd14710e86eab7cd49d6be4722595d1bf4b48b4934e0136742a374c964",
+      "Size": "373056",
+      "Installed-Size": "4134"
+    },
+    {
+      "Package": "libboost-serialization1.83.0",
+      "Version": "1.83.0-4.2",
+      "Filename": "pool/main/b/boost1.83/libboost-serialization1.83.0_1.83.0-4.2_amd64.deb",
+      "SHA256": "5c0f28f2464e72c16c01440db47122e23ae0b4147e11e0e6d3b4ced86190324c",
+      "Size": "333492",
+      "Installed-Size": "2626"
+    },
+    {
+      "Package": "libboost-system1.83-dev",
+      "Version": "1.83.0-4.2",
+      "Filename": "pool/main/b/boost1.83/libboost-system1.83-dev_1.83.0-4.2_amd64.deb",
+      "SHA256": "ac60c2e1bdee779633fad66212b638bf77ddf1e99d650d06bd65ac55577e9839",
+      "Size": "231676",
+      "Installed-Size": "2155"
+    },
+    {
+      "Package": "libboost-system1.83.0",
+      "Version": "1.83.0-4.2",
+      "Filename": "pool/main/b/boost1.83/libboost-system1.83.0_1.83.0-4.2_amd64.deb",
+      "SHA256": "a453edc44ae53303495d6e123b3ea659431849dd52b075459518cfffc49ff179",
+      "Size": "230532",
+      "Installed-Size": "2158"
+    },
+    {
+      "Package": "libboost-thread1.83-dev",
+      "Version": "1.83.0-4.2",
+      "Filename": "pool/main/b/boost1.83/libboost-thread1.83-dev_1.83.0-4.2_amd64.deb",
+      "SHA256": "839f2580bbe2032248736057075ac6c636964f49cbece146ad2145f3b53ba0cb",
+      "Size": "276784",
+      "Installed-Size": "2484"
+    },
+    {
+      "Package": "libboost-thread1.83.0",
+      "Version": "1.83.0-4.2",
+      "Filename": "pool/main/b/boost1.83/libboost-thread1.83.0_1.83.0-4.2_amd64.deb",
+      "SHA256": "00d3ec4fa47bb2bab1afa3ef5cd354e1afd47eacf08bb7db6c4092218008ebbb",
+      "Size": "269544",
+      "Installed-Size": "2283"
+    },
+    {
+      "Package": "libboost1.83-dev",
+      "Version": "1.83.0-4.2",
+      "Filename": "pool/main/b/boost1.83/libboost1.83-dev_1.83.0-4.2_amd64.deb",
+      "SHA256": "1f11fc6fb2ffe9378a0f0ebc8f2fd9223fb958b4a40bb9381c67a8857d947ca3",
+      "Size": "10588968",
+      "Installed-Size": "157221"
+    },
+    {
+      "Package": "libbz2-dev",
+      "Version": "1.0.8-6",
+      "Filename": "pool/main/b/bzip2/libbz2-dev_1.0.8-6_amd64.deb",
+      "SHA256": "b395471bf69087a18a6baa04d68a9d50497b20f8a2602d9729c7069f820bbe6b",
+      "Size": "31368",
+      "Installed-Size": "99"
+    },
+    {
+      "Package": "libdouble-conversion-dev",
+      "Version": "3.3.1-1",
+      "Filename": "pool/main/d/double-conversion/libdouble-conversion-dev_3.3.1-1_amd64.deb",
+      "SHA256": "2135ff9e2ba862ecdd5d194b48e8c18b9050d2d6edc1b0560a2ccbbc4f539238",
+      "Size": "61540",
+      "Installed-Size": "261"
+    },
+    {
+      "Package": "libevent-dev",
+      "Version": "2.1.13-stable-1~deb13u1",
+      "Filename": "pool/main/libe/libevent/libevent-dev_2.1.13-stable-1~deb13u1_amd64.deb",
+      "SHA256": "1e7cffffd7488be7874510533ca929adf381d46e64cbb59f0a60df10608268f3",
+      "Size": "306328",
+      "Installed-Size": "1742"
+    },
+    {
+      "Package": "libfl-dev",
+      "Version": "2.6.4-8.2+b4",
+      "Filename": "pool/main/f/flex/libfl-dev_2.6.4-8.2+b4_amd64.deb",
+      "SHA256": "1b40033660656acd5c2f85d2c45a4e02bf57a0facc5e0623327474cb911b3136",
+      "Size": "85600",
+      "Installed-Size": "127"
+    },
+    {
+      "Package": "libfl2",
+      "Version": "2.6.4-8.2+b4",
+      "Filename": "pool/main/f/flex/libfl2_2.6.4-8.2+b4_amd64.deb",
+      "SHA256": "4c6946a46df35fbf044a376f398499205d160d814806e9bec6cc7cc7cb554e77",
+      "Size": "84304",
+      "Installed-Size": "130"
+    },
+    {
+      "Package": "liblz4-dev",
+      "Version": "1.10.0-4",
+      "Filename": "pool/main/l/lz4/liblz4-dev_1.10.0-4_amd64.deb",
+      "SHA256": "b56779767ce81a4648f9b78a5ebce8264f14af2ac28dccd6896eb0402c685b2a",
+      "Size": "88404",
+      "Installed-Size": "303"
+    },
+    {
+      "Package": "libsnappy-dev",
+      "Version": "1.2.2-1",
+      "Filename": "pool/main/s/snappy/libsnappy-dev_1.2.2-1_amd64.deb",
+      "SHA256": "ecfcbb8499eb6c1d8e27e85b5ac53a33706effb71ec9b1817a1e53f864a275ed",
+      "Size": "43944",
+      "Installed-Size": "158"
+    },
+    {
+      "Package": "libunwind-dev",
+      "Version": "1.8.1-0.1",
+      "Filename": "pool/main/libu/libunwind/libunwind-dev_1.8.1-0.1_amd64.deb",
+      "SHA256": "75a4f9c3951039bca66ad7e6c83ef74deed9999919c8208b54296d60d9832026",
+      "Size": "500480",
+      "Installed-Size": "3396"
+    },
+    {
+      "Package": "libxxhash-dev",
+      "Version": "0.8.3-2",
+      "Filename": "pool/main/x/xxhash/libxxhash-dev_0.8.3-2_amd64.deb",
+      "SHA256": "c67517ebeb2f66cc4262dc476b4c7decc2b738a6d031e4869ca6bb726a75f645",
+      "Size": "80960",
+      "Installed-Size": "338"
+    },
+    {
+      "Package": "m4",
+      "Version": "1.4.19-8",
+      "Filename": "pool/main/m/m4/m4_1.4.19-8_amd64.deb",
+      "SHA256": "221b3e224708c1da2a1a88b6824380593579b2254ae7d914afa14cbd5d343334",
+      "Size": "293956",
+      "Installed-Size": "683"
+    }
+  ]
+}

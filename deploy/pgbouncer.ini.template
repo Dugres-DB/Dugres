@@ -1,0 +1,24 @@
+; SPDX-License-Identifier: MIT
+; Render paths and the backend endpoint before starting PgBouncer.
+; Store SCRAM verifiers in the separate owner-readable auth_file.
+[databases]
+dugres = host=${DUGRES_PG_HOST} port=${DUGRES_PG_PORT} dbname=dugres
+
+[pgbouncer]
+listen_addr = 127.0.0.1
+listen_port = 6432
+unix_socket_dir = ${DUGRES_POOLER_SOCKET_DIR}
+unix_socket_mode = 0700
+auth_type = scram-sha-256
+auth_file = ${DUGRES_POOLER_AUTH_FILE}
+pool_mode = transaction
+max_prepared_statements = 100
+default_pool_size = 20
+max_client_conn = 100
+server_reset_query = DISCARD ALL
+client_tls_sslmode = require
+client_tls_cert_file = ${DUGRES_POOLER_TLS_CERT}
+client_tls_key_file = ${DUGRES_POOLER_TLS_KEY}
+log_connections = 0
+log_disconnections = 0
+log_pooler_errors = 1

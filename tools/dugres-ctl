@@ -1,0 +1,52 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
+"""Check local DUGRES health, inspect the bridge, or open a SQL session."""
+
+import argparse
+import os
+from pathlib import Path
+import subprocess
+import sys
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("command", choices=["health", "status", "sql"])
+    parser.add_argument("arguments", nargs=argparse.REMAINDER)
+    args = parser.parse_args()
+    socket = Path(os.environ.get("DUGRES_SOCKET", "/var/run/dugres/vexd.sock"))
+    command = ["psql", "-X", "--no-password", "--set=ON_ERROR_STOP=1", "-h", str(socket.parent),
+               "-p", os.environ.get("PGPORT", "5432"), "-U", os.environ.get("DUGRES_ADMIN_USER", "postgres"), "-d", "dugres"]
+    if args.command in {"health", "status"}:
+        if args.arguments:
+            parser.error(f"{args.command} does not accept additional arguments")
+    if args.command == "health":
+        statement = """SET statement_timeout = '2s';
+SET dugres.timeout_ms = 1500;
+SELECT 1;
+DO $health$
+BEGIN
+    IF dugres_sum(ARRAY[1, 2]::bigint[]) IS DISTINCT FROM 3 THEN
+        RAISE EXCEPTION 'companion engine returned an incorrect health-check result';
+    END IF;
+    IF dugres_status()->>'last_verified_backend' IS DISTINCT FROM 'Velox' THEN
+        RAISE EXCEPTION 'the required Velox backend was not verified';
+    END IF;
+END;
+$health$;
+"""
+        try:
+            return subprocess.run(command + ["-q", "-c", statement],
+                                  stdout=subprocess.DEVNULL, check=False, timeout=2.5).returncode
+        except subprocess.TimeoutExpired:
+            print("DUGRES health check timed out", file=sys.stderr)
+            return 1
+    if args.command == "status":
+        return subprocess.run(command + ["-A", "-t", "-c", "SELECT dugres_status();"],
+                              check=False).returncode
+    os.execvp(command[0], command + args.arguments)
+    return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
