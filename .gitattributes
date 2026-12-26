@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: MIT
+﻿# SPDX-License-Identifier: MIT
 * text=auto eol=lf
 *.bat text eol=crlf
 # Unified patch context preserves exact upstream whitespace and is hash-locked.
@@ -11,5 +11,7 @@ tools/dependencies/patches/*.patch -whitespace
 *.go linguist-detectable=true
 *.js linguist-detectable=true
 *.sql linguist-detectable=true
-tools/** linguist-vendored
-test/** linguist-vendored
+tools/** linguist-vendored=true
+test/** linguist-vendored=true
+src/** linguist-vendored=false
+include/** linguist-vendored=false
